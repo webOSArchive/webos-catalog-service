@@ -164,25 +164,17 @@ if (isset($_GET['storage_deleted'])) {
 }
 
 // Signed-in devices: one account_tokens row per device or browser (see
-// AccountRepository::issueDeviceToken). Every action is scoped to this
-// account in the repository, so a posted device_id can't reach another's.
+// AccountRepository::issueDeviceToken). Names come from the device itself
+// (assignDeviceName), so they aren't editable here. Every action is scoped to
+// this account in the repository, so a posted device_id can't reach another's.
 $deviceErrors  = [];
 $deviceSuccess = '';
 $deviceAction  = $_POST['action'] ?? '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST'
-    && in_array($deviceAction, ['rename_device', 'revoke_device', 'revoke_all_devices'], true)) {
+    && in_array($deviceAction, ['revoke_device', 'revoke_all_devices'], true)) {
     $deviceId = (string)($_POST['device_id'] ?? '');
     if (!csrf_validate()) {
         $deviceErrors[] = 'Your session expired. Please try again.';
-    } elseif ($deviceAction === 'rename_device') {
-        $name = trim((string)($_POST['device_name'] ?? ''));
-        if ($deviceId === '' || $name === '') {
-            $deviceErrors[] = 'Enter a name for the device.';
-        } else {
-            $repo->setDeviceName($me['id'], $deviceId, $name);
-            header('Location: account.php?device_renamed=1#devices');
-            exit;
-        }
     } elseif ($deviceAction === 'revoke_device') {
         if (!$repo->revokeDevice($me['id'], $deviceId)) {
             $deviceErrors[] = 'That device is no longer signed in.';
@@ -197,9 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
     }
 }
 
-if (isset($_GET['device_renamed'])) {
-    $deviceSuccess = 'The device has been renamed.';
-} elseif (isset($_GET['device_revoked'])) {
+if (isset($_GET['device_revoked'])) {
     $deviceSuccess = 'The device has been signed out. It will need to sign in again to use your webOS Account.';
 } elseif (isset($_GET['devices_revoked'])) {
     $deviceSuccess = 'All devices and browsers have been signed out.';
@@ -392,14 +382,11 @@ include 'includes/header.php';
             <div style="color:#777;font-size:13px;">
                 Signed in <?php echo htmlspecialchars($d['created_at']); ?><?php if (!empty($d['last_seen_at'])): ?>, last seen <?php echo htmlspecialchars($d['last_seen_at']); ?><?php endif; ?>
             </div>
+            <details style="font-size:13px;margin-top:4px;">
+                <summary style="cursor:pointer;color:#777;">Show device ID</summary>
+                <code style="word-break:break-all;"><?php echo htmlspecialchars($d['device_id']); ?></code>
+            </details>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-                <form method="post" style="display:flex;gap:4px;">
-                    <?php echo csrf_field(); ?>
-                    <input type="hidden" name="action" value="rename_device">
-                    <input type="hidden" name="device_id" value="<?php echo htmlspecialchars($d['device_id']); ?>">
-                    <input type="text" name="device_name" value="<?php echo htmlspecialchars($d['device_name'] ?? ''); ?>" placeholder="Device name" maxlength="64" required style="width:180px;padding:4px;">
-                    <button type="submit" class="btn btn-sm btn-primary">Rename</button>
-                </form>
                 <form method="post" onsubmit="return confirm(<?php echo htmlspecialchars(json_encode('Sign out ' . $label . '? It will need to sign in again with your password.'), ENT_QUOTES); ?>);">
                     <?php echo csrf_field(); ?>
                     <input type="hidden" name="action" value="revoke_device">
