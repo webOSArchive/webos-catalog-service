@@ -132,6 +132,11 @@ function device_fail($code, $text = null) {
     exit;
 }
 
+/** PAMS1008 is HP's code for the create screen's "account already exists" popup. */
+function device_fail_email_taken() {
+    device_fail('PAMS1008', 'An account with this email address already exists.');
+}
+
 /** Pull the device/nduid identifier out of an HP-style device param block. */
 function device_id_from($device) {
     if (!is_array($device)) {
@@ -257,13 +262,13 @@ switch ($method) {
             device_fail('WEAK_PASSWORD');
         }
         if ($repo->findByEmail($email)) {
-            device_fail('EMAIL_TAKEN');
+            device_fail_email_taken();
         }
         // Device accounts use the email as the login handle; accounts.username is
         // VARCHAR(64), so derive a safe handle when the email is longer.
         $username = strlen($email) <= 64 ? $email : ('dev_' . substr(hash('sha256', $email), 0, 40));
         if ($repo->findByUsername($username)) {
-            device_fail('EMAIL_TAKEN');
+            device_fail_email_taken();
         }
         $display = trim($first . ' ' . $last);
         try {
