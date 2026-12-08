@@ -121,9 +121,14 @@ function authenticate_info_ex($account, $token) {
     ]];
 }
 
-/** Handled error: the service surfaces a generic create/sign-in failure. */
-function device_fail($code) {
-    echo json_encode(['JSONException' => $code]);
+/**
+ * Handled error: the service surfaces a generic create/sign-in failure. Pass
+ * $text when the device should keep the code and message: its error handling
+ * only reads them from an object, and reports a bare string as -9999/UNKNOWN.
+ */
+function device_fail($code, $text = null) {
+    $error = $text === null ? $code : ['errorCode' => $code, 'errorText' => $text];
+    echo json_encode(['JSONException' => $error]);
     exit;
 }
 
@@ -134,6 +139,17 @@ function device_id_from($device) {
     }
     $id = $device['nduID'] ?? $device['deviceID'] ?? null;
     return ($id !== null && $id !== '') ? $id : null;
+}
+
+/** As device_id_from(), but end the request when the device sent no ID. */
+function device_id_or_fail($device) {
+    $id = device_id_from($device);
+    if ($id === null) {
+        device_fail('DEVICE_ID_REQUIRED',
+                    'This device did not report a device ID (nduid), which is required '
+                    . 'to create or sign in to a webOS Archive account.');
+    }
+    return $id;
 }
 
 /**
@@ -227,7 +243,7 @@ switch ($method) {
         $password = (string)($in['password'] ?? '');
         $first    = trim((string)($acct['firstName'] ?? ''));
         $last     = trim((string)($acct['lastName'] ?? ''));
-        $deviceId = device_id_from($in['device'] ?? null);
+        $deviceId = device_id_or_fail($in['device'] ?? null);
 
         if ($email === '' || $password === '' || $first === '') {
             device_fail('INVALID_REQUEST');
@@ -270,7 +286,7 @@ switch ($method) {
         $in       = $body['InAuthenticateFromDevice'] ?? [];
         $alias    = trim((string)($in['accountAlias'] ?? ''));
         $password = (string)($in['password'] ?? '');
-        $deviceId = device_id_from($in['device'] ?? null);
+        $deviceId = device_id_or_fail($in['device'] ?? null);
 
         if ($alias === '' || $password === '') {
             device_fail('INVALID_REQUEST');
