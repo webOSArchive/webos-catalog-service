@@ -284,6 +284,8 @@ switch ($method) {
         }
         $token = $repo->issueDeviceToken($id, $deviceId, $_SERVER['HTTP_USER_AGENT'] ?? null, 365,
                                          device_meta_from($in['device'] ?? null));
+        // A device or browser sign-in is a sign-in: the admin pages read last_login_at.
+        $repo->updateLastLogin($id);
         echo json_encode(authenticate_info_ex($repo->findById($id), $token));
         break;
 
@@ -304,6 +306,8 @@ switch ($method) {
         }
         $token = $repo->issueDeviceToken($account['id'], $deviceId, $_SERVER['HTTP_USER_AGENT'] ?? null, 365,
                                          device_meta_from($in['device'] ?? null));
+        // A device or browser sign-in is a sign-in: the admin pages read last_login_at.
+        $repo->updateLastLogin($account['id']);
         echo json_encode(authenticate_info_ex($account, $token));
         break;
 
@@ -560,6 +564,8 @@ switch ($method) {
         }
         $token = $repo->issueDeviceToken($account['id'], $deviceId, $_SERVER['HTTP_USER_AGENT'] ?? null, 365,
                                          ['name' => $webName]);
+        // A device or browser sign-in is a sign-in: the admin pages read last_login_at.
+        $repo->updateLastLogin($account['id']);
         echo json_encode([
             'token'      => $token,
             'expires_at' => date('c', time() + 365 * 86400),
