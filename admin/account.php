@@ -163,6 +163,50 @@ if (isset($_GET['storage_deleted'])) {
     $storageSuccess = 'Your app storage data has been deleted.';
 }
 
+// Signed-in devices: one account_tokens row per device or browser (see
+// AccountRepository::issueDeviceToken). Every action is scoped to this
+// account in the repository, so a posted device_id can't reach another's.
+$deviceErrors  = [];
+$deviceSuccess = '';
+$deviceAction  = $_POST['action'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && in_array($deviceAction, ['rename_device', 'revoke_device', 'revoke_all_devices'], true)) {
+    $deviceId = (string)($_POST['device_id'] ?? '');
+    if (!csrf_validate()) {
+        $deviceErrors[] = 'Your session expired. Please try again.';
+    } elseif ($deviceAction === 'rename_device') {
+        $name = trim((string)($_POST['device_name'] ?? ''));
+        if ($deviceId === '' || $name === '') {
+            $deviceErrors[] = 'Enter a name for the device.';
+        } else {
+            $repo->setDeviceName($me['id'], $deviceId, $name);
+            header('Location: account.php?device_renamed=1#devices');
+            exit;
+        }
+    } elseif ($deviceAction === 'revoke_device') {
+        if (!$repo->revokeDevice($me['id'], $deviceId)) {
+            $deviceErrors[] = 'That device is no longer signed in.';
+        } else {
+            header('Location: account.php?device_revoked=1#devices');
+            exit;
+        }
+    } else {
+        $repo->revokeAllDevices($me['id']);
+        header('Location: account.php?devices_revoked=1#devices');
+        exit;
+    }
+}
+
+if (isset($_GET['device_renamed'])) {
+    $deviceSuccess = 'The device has been renamed.';
+} elseif (isset($_GET['device_revoked'])) {
+    $deviceSuccess = 'The device has been signed out. It will need to sign in again to use your webOS Account.';
+} elseif (isset($_GET['devices_revoked'])) {
+    $deviceSuccess = 'All devices and browsers have been signed out.';
+}
+
+$devices = $repo->devicesForAccount($me['id']);
+
 include 'includes/header.php';
 ?>
 
@@ -313,6 +357,66 @@ include 'includes/header.php';
             </div>
             <button type="submit" class="btn btn-primary">Change Password</button>
         </form>
+    </div>
+</div>
+
+<div class="card" id="devices">
+    <div class="card-header"><h2>Signed-in Devices</h2></div>
+    <div class="card-body">
+        <?php if ($deviceSuccess): ?>
+        <div class="alert alert-success"><?php echo htmlspecialchars($deviceSuccess); ?></div>
+        <?php endif; ?>
+        <?php if (!empty($deviceErrors)): ?>
+        <div class="alert alert-error">
+            <?php foreach ($deviceErrors as $e): ?><?php echo htmlspecialchars($e); ?><br><?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        <?php if (empty($devices)): ?>
+        <p style="color:#777;font-size:13px;margin-top:0;">No devices or browsers are signed in to your webOS Account.</p>
+        <?php else: ?>
+        <p style="color:#777;font-size:13px;margin-top:0;">Devices and browsers signed in to your webOS Account. Sign out any you no longer use or don't recognize; a signed-out device has to sign in again with your password.</p>
+        <?php foreach ($devices as $d): ?>
+        <?php
+            $model   = (string)($d['device_model'] ?? '');
+            $label   = ($d['device_name'] ?? '') ?: ($model ?: 'webOS device');
+            $details = array_filter([$model, (string)($d['device_os'] ?? '')]);
+            $expired = !empty($d['expires_at']) && strtotime($d['expires_at']) < time();
+        ?>
+        <div style="padding:12px 0;border-top:1px solid #eee;">
+            <div><strong><?php echo htmlspecialchars($label); ?></strong><?php if ($expired): ?> <small style="color:#e74c3c;">(sign-in expired)</small><?php endif; ?></div>
+            <?php if ($details): ?>
+            <div style="color:#777;font-size:13px;"><?php echo htmlspecialchars(implode(' · ', $details)); ?></div>
+            <?php elseif (!empty($d['user_agent'])): ?>
+            <div style="color:#777;font-size:12px;word-break:break-word;"><?php echo htmlspecialchars($d['user_agent']); ?></div>
+            <?php endif; ?>
+            <div style="color:#777;font-size:13px;">
+                Signed in <?php echo htmlspecialchars($d['created_at']); ?><?php if (!empty($d['last_seen_at'])): ?>, last seen <?php echo htmlspecialchars($d['last_seen_at']); ?><?php endif; ?>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                <form method="post" style="display:flex;gap:4px;">
+                    <?php echo csrf_field(); ?>
+                    <input type="hidden" name="action" value="rename_device">
+                    <input type="hidden" name="device_id" value="<?php echo htmlspecialchars($d['device_id']); ?>">
+                    <input type="text" name="device_name" value="<?php echo htmlspecialchars($d['device_name'] ?? ''); ?>" placeholder="Device name" maxlength="64" required style="width:180px;padding:4px;">
+                    <button type="submit" class="btn btn-sm btn-primary">Rename</button>
+                </form>
+                <form method="post" onsubmit="return confirm(<?php echo htmlspecialchars(json_encode('Sign out ' . $label . '? It will need to sign in again with your password.'), ENT_QUOTES); ?>);">
+                    <?php echo csrf_field(); ?>
+                    <input type="hidden" name="action" value="revoke_device">
+                    <input type="hidden" name="device_id" value="<?php echo htmlspecialchars($d['device_id']); ?>">
+                    <button type="submit" class="btn btn-sm btn-danger">Sign Out</button>
+                </form>
+            </div>
+        </div>
+        <?php endforeach; ?>
+        <?php if (count($devices) > 1): ?>
+        <form method="post" style="padding-top:15px;border-top:1px solid #eee;" onsubmit="return confirm('Sign out every device and browser? Each will need to sign in again with your password.');">
+            <?php echo csrf_field(); ?>
+            <input type="hidden" name="action" value="revoke_all_devices">
+            <button type="submit" class="btn btn-danger">Sign Out All Devices</button>
+        </form>
+        <?php endif; ?>
+        <?php endif; ?>
     </div>
 </div>
 

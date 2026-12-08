@@ -400,6 +400,27 @@ class AccountRepository {
         ]);
     }
 
+    /**
+     * Sign one of an account's devices out by deleting its token row; the
+     * device has to sign in again. Scoped by account_id so an account can only
+     * sign out its own devices. Returns true when a row was removed.
+     */
+    public function revokeDevice($accountId, $deviceId) {
+        if ($deviceId === null || $deviceId === '') {
+            return false;
+        }
+        $stmt = $this->db->prepare("DELETE FROM account_tokens WHERE account_id = ? AND device_id = ?");
+        $stmt->execute([(int)$accountId, substr((string)$deviceId, 0, 128)]);
+        return $stmt->rowCount() > 0;
+    }
+
+    /** Sign out every device and browser on an account (all its tokens). Returns the count removed. */
+    public function revokeAllDevices($accountId) {
+        $stmt = $this->db->prepare("DELETE FROM account_tokens WHERE account_id = ?");
+        $stmt->execute([(int)$accountId]);
+        return $stmt->rowCount();
+    }
+
     /** Resolve a device id (nduid) to the account currently signed in on it, or null. */
     public function accountIdForDevice($deviceId) {
         if ($deviceId === null || $deviceId === '') {
