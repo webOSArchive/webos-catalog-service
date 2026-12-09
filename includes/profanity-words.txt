@@ -1,0 +1,43 @@
+# Review profanity list: one lowercase word per line, '#' comments. Matched as whole
+# words after normalisation (case, leetspeak, repeated letters, plural/-ing/-ed/-er).
+# This is a deliberately short starter set. To broaden it, append words from an open
+# list such as LDNOOBW (github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words)
+# and review the additions: the list is matched on whole words, so it's safe to extend,
+# but remove anything that would block legitimate software vocabulary.
+fuck
+fucker
+fucking
+motherfucker
+shit
+shitty
+bullshit
+bitch
+bastard
+asshole
+arsehole
+dick
+dickhead
+cock
+cunt
+pussy
+whore
+slut
+twat
+wanker
+prick
+douche
+douchebag
+fag
+faggot
+dyke
+retard
+retarded
+nigger
+nigga
+chink
+spic
+kike
+tranny
+rape
+rapist
+nazi

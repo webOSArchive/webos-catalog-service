@@ -12,7 +12,7 @@ browse. Accounts are admin-provisioned.
 | 1 | Admin login + permissions (basic auth optional, not assumed) | ✅ done (pen-tested + hardened) |
 | 2 | Link apps to an owner account (#4) | ✅ done |
 | 3 | App submission + moderation (#3) | 🔶 partial — trusted submission + claims live; moderation queue planned |
-| 4 | Legacy-client auth + reviews/ratings writes (#5) | ⏭ planned |
+| 4 | Legacy-client auth + reviews/ratings writes (#5) | ✅ auth shipped; reviews/ratings written, pending release (see below) |
 
 ## Building blocks already in place (Phases 0–2)
 
@@ -105,6 +105,20 @@ Goal: restored webOS clients authenticate and post ratings/reviews.
   rate-limit the login endpoint (reuse `WebService/ratelimit.php`).
 - **Optional reconciliation:** map rescued Palm `app_reviews.account_id` →
   `accounts.legacy_account_id` so a returning user reclaims their old reviews.
+
+**Reviews/ratings (implemented, awaiting migration 0017 + client release):**
+`WebService/reviews.php` (`getMyReview`, `submitReview`, `deleteMyReview`; `PalmAuth`
+token; per-account write limit `review_writes_per_hour`, default 30) over
+`includes/ReviewRepository.php`. One review per account per app. Comments pass
+`includes/ProfanityFilter.php` (word list `includes/profanity-words.txt`, rejected
+with 422). No install gate. `apps.review_avg` holds the community average; clients
+see `COALESCE(review_avg, star_rating)`, so the curator rating is the starting point
+and is never overwritten. Migration 0017 also clears the placeholder `star_rating`
+of every `post_shutdown = 1` app (old values kept in `app_star_rating_backup_0017`),
+adds `app_reviews.is_historical` (rescued Palm rows = 1) and moderation columns
+(`status`, `moderated_*`, `report_count`, `device_id`). No moderation UI yet: reads
+already honour `status`/`is_inappropriate`. A deleted account's reviews show as
+"Former member". Client: `community-reviews.js` in webos-appcatalog-touchpad.
 
 Open questions: the exact protocol the restored enyo/mojo clients speak; whether to
 re-enable on-device signup (currently admin-provisioned only).

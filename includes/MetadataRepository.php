@@ -108,7 +108,8 @@ class MetadataRepository {
                 a.title,
                 a.author,
                 a.touchpad_exclusive,
-                a.vendor_id
+                a.vendor_id,
+                a.review_avg
             FROM app_metadata m
             JOIN apps a ON m.app_id = a.id
             WHERE m.app_id = ?
@@ -158,7 +159,9 @@ class MetadataRepository {
             'vendorId' => $metadata['vendor_id'],
             'images' => $images,
             'originalFileName' => $metadata['original_filename'],
-            'starRating' => $metadata['star_rating'] ? (int)$metadata['star_rating'] : null
+            // Community average when the app has reviews, else the curator rating.
+            'starRating' => $metadata['review_avg'] !== null ? (float)$metadata['review_avg']
+                : ($metadata['star_rating'] ? (int)$metadata['star_rating'] : null)
         ];
     }
 

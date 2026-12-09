@@ -7,6 +7,7 @@
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/../includes/StorageRepository.php';
 require_once __DIR__ . '/../includes/UserMapRepository.php';
+require_once __DIR__ . '/../includes/ReviewRepository.php';
 $pageTitle = 'My Account';
 
 $repo        = new AccountRepository();
@@ -162,6 +163,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
 if (isset($_GET['storage_deleted'])) {
     $storageSuccess = 'Your app storage data has been deleted.';
 }
+
+// My reviews: ratings/reviews posted from devices. Delete is scoped to this
+// account in the repository, so a posted id can't reach anyone else's review.
+$reviewRepo    = new ReviewRepository();
+$reviewErrors  = [];
+$reviewSuccess = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete_review') {
+    if (!csrf_validate()) {
+        $reviewErrors[] = 'Your session expired. Please try again.';
+    } elseif (!$reviewRepo->deleteOwnById((int)($_POST['review_id'] ?? 0), $me['id'])) {
+        $reviewErrors[] = 'That review no longer exists.';
+    } else {
+        header('Location: account.php?review_deleted=1#reviews');
+        exit;
+    }
+}
+if (isset($_GET['review_deleted'])) {
+    $reviewSuccess = 'Your review has been deleted.';
+}
+$myReviews = $reviewRepo->listByAccount($me['id']);
 
 // Signed-in devices: one account_tokens row per device or browser (see
 // AccountRepository::issueDeviceToken). Names come from the device itself
@@ -404,6 +425,43 @@ include 'includes/header.php';
         </form>
         <?php endif; ?>
         <?php endif; ?>
+    </div>
+</div>
+
+<div class="card" id="reviews">
+    <div class="card-header"><h2>My Reviews</h2></div>
+    <div class="card-body">
+        <p style="color:#777;font-size:13px;margin-top:0;">
+            <?php echo $myReviews ? number_format(count($myReviews)) . ' rating' . (count($myReviews) === 1 ? '' : 's') . ' posted from your devices.' : 'You have not rated any apps yet. Ratings are posted from the App Catalog on a signed-in device.'; ?>
+        </p>
+        <?php if ($reviewSuccess): ?>
+        <div class="alert alert-success"><?php echo htmlspecialchars($reviewSuccess); ?></div>
+        <?php endif; ?>
+        <?php if (!empty($reviewErrors)): ?>
+        <div class="alert alert-error">
+            <?php foreach ($reviewErrors as $e): ?><?php echo htmlspecialchars($e); ?><br><?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        <?php foreach ($myReviews as $r): ?>
+        <div style="padding:10px 0;border-top:1px solid #eee;">
+            <strong><?php echo htmlspecialchars($r['title']); ?></strong>
+            &mdash; <?php echo str_repeat('&#9733;', (int)$r['score']) . str_repeat('&#9734;', 5 - (int)$r['score']); ?>
+            <span style="color:#999;font-size:12px;">
+                <?php echo htmlspecialchars(substr((string)($r['updated'] ?: $r['created']), 0, 10)); ?>
+                <?php echo $r['is_anonymous'] ? ' &middot; anonymous' : ''; ?>
+                <?php echo $r['status'] !== 'visible' ? ' &middot; ' . htmlspecialchars($r['status']) : ''; ?>
+            </span>
+            <?php if ((string)$r['comments'] !== ''): ?>
+            <p style="margin:6px 0;font-size:13px;"><?php echo nl2br(htmlspecialchars($r['comments'])); ?></p>
+            <?php endif; ?>
+            <form method="post" style="margin:0;" onsubmit="return confirm('Delete your review of this app?');">
+                <?php echo csrf_field(); ?>
+                <input type="hidden" name="action" value="delete_review">
+                <input type="hidden" name="review_id" value="<?php echo (int)$r['id']; ?>">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </div>
+        <?php endforeach; ?>
     </div>
 </div>
 

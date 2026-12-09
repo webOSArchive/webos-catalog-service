@@ -47,6 +47,7 @@ $cntStmt = $db->prepare("
     SELECT COUNT(*) FROM app_reviews
     WHERE app_id = ?
       AND is_inappropriate = 0
+      AND status = 'visible'
       AND score BETWEEN ? AND ?
       AND comments IS NOT NULL AND comments != ''
 ");
@@ -55,10 +56,11 @@ $totalCount = (int)$cntStmt->fetchColumn();
 
 // Reviews page
 $revStmt = $db->prepare("
-    SELECT id, account_id, creator, comments, score, locale, is_anonymous, created
+    SELECT id, account_id, author_account_id, is_historical, creator, comments, score, locale, is_anonymous, created
     FROM app_reviews
     WHERE app_id = ?
       AND is_inappropriate = 0
+      AND status = 'visible'
       AND score BETWEEN ? AND ?
       AND comments IS NOT NULL AND comments != ''
     ORDER BY created DESC
@@ -76,7 +78,11 @@ while ($row = $revStmt->fetch()) {
     $reviews[] = [
         'id'           => (int)$row['id'],
         'accountId'    => $row['account_id'] ? (int)$row['account_id'] : null,
-        'creator'      => $row['creator'] ?: '',
+        // A new (non-historical) review whose account was deleted has author_account_id
+        // NULL (FK): show it as "Former member" and drop the stored name. Anonymous
+        // reviews keep an empty name. Rescued HP/Palm rows keep their creator.
+        'creator'      => ($row['is_historical'] == 0 && $row['author_account_id'] === null && !$row['is_anonymous'])
+                            ? 'Former member' : ($row['creator'] ?: ''),
         'comments'     => $row['comments'],
         'rating'       => (int)$row['score'],  // app reads d.rating for star image (getReview in build.js)
         'locale'       => $row['locale'] ?: 'en_US',
@@ -106,6 +112,7 @@ if ($sign === 'positive') {
         FROM app_reviews
         WHERE app_id = ?
           AND is_inappropriate = 0
+          AND status = 'visible'
           AND score BETWEEN 1 AND 5
     ");
     $aggStmt->execute([$appId]);

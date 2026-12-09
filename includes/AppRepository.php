@@ -106,7 +106,7 @@ class AppRepository {
                 a.in_revisionist_history AS inRevisionistHistory,
                 a.in_curators_choice AS inCuratorsChoice,
                 a.status,
-                m.star_rating AS starRating,
+                COALESCE(a.review_avg, m.star_rating) AS starRating,
                 a.review_count AS reviewCount,
                 m.dock_mode AS dockMode,
                 m.universal_search AS universalSearch,

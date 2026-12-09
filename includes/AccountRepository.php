@@ -462,6 +462,14 @@ class AccountRepository {
         return $this->findById($row['account_id']);
     }
 
+    /** The device id a raw token was issued to (nduid), or null. */
+    public function deviceIdForToken($rawToken) {
+        $stmt = $this->db->prepare("SELECT device_id FROM account_tokens WHERE token_hash = ? LIMIT 1");
+        $stmt->execute([hash('sha256', (string)$rawToken)]);
+        $id = $stmt->fetchColumn();
+        return ($id === false || $id === '') ? null : (string)$id;
+    }
+
     /** Revoke a single device token by its raw value. */
     public function revokeDeviceToken($rawToken) {
         $stmt = $this->db->prepare("DELETE FROM account_tokens WHERE token_hash = ?");
