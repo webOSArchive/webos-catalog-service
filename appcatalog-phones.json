@@ -2,7 +2,7 @@
   "publicApplicationId": "com.palm.app.enyo",
   "description": "HP App Catalog for Mojo",
   "version": "3.2.0",
-  "versionNote": "Parity with tablet version.",
+  "versionNote": "Fix share links.",
   "homeURL": "http://www.webosarchive.org",
   "supportURL": "http://appcatalog.webosarchive.org",
   "custsupportemail": "webosarchive@gmail.com",
