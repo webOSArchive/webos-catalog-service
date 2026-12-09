@@ -61,6 +61,17 @@ if (!$metadata) {
 $appRepo = new AppRepository();
 $metadata['relatedApps'] = $appRepo->getRelatedApps((int)$id, 10);
 
+// Fields a details page needs when it was opened without a list row (a share
+// link, say): its name and icon, and the device support flags, named as in
+// getMuseumMaster.php rows, so it can show which devices the app runs on.
+$appRow = $appRepo->getById((int)$id);
+$metadata['title'] = $appRow['title'] ?? null;
+$metadata['appIcon'] = $appRow['app_icon'] ?? null;
+foreach (['pre' => 'Pre', 'pixi' => 'Pixi', 'pre2' => 'Pre2', 'veer' => 'Veer',
+          'pre3' => 'Pre3', 'touchpad' => 'TouchPad', 'luneos' => 'LuneOS'] as $column => $name) {
+	$metadata[$name] = !empty($appRow[$column]);
+}
+
 // Return data - with or without compression based on appIds parameter
 if (!isset($_REQUEST['appIds']) || $_REQUEST['appIds'] !== "random") {
 	gMD_startOutputBuffer();
