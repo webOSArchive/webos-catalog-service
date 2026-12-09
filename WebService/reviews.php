@@ -5,7 +5,7 @@
  * Dispatch follows storage.php: ?m=<method>, JSON body on POST. Reads are GET,
  * writes are POST. Reading everyone's reviews stays on getMuseumReviews.php.
  *
- *   GET  ?m=getMyReview     &app_id=<numeric>   -> {reviewed, review|null, postShutdown}
+ *   GET  ?m=getMyReview     &app_id=<numeric>   -> {reviewed, review|null, postShutdown, names:{full, initial}}
  *   POST ?m=submitReview    {app_id, score(1-5), comment?, nameStyle?, locale?}
  *   POST ?m=deleteMyReview  {app_id}
  *
@@ -129,6 +129,12 @@ switch ($method) {
             'reviewed'     => $row !== null,
             'review'       => reviews_shape($row),
             'postShutdown' => (bool)$app['post_shutdown'],
+            // The names the account would publish under, so the client needs no
+            // second call (device.php is behind a tighter nginx rate limit).
+            'names'        => [
+                'full'    => ReviewRepository::creatorName($account, 'full'),
+                'initial' => ReviewRepository::creatorName($account, 'initial'),
+            ],
         ]);
         break;
 
