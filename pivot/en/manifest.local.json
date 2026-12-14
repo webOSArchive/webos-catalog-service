@@ -1,250 +1,16 @@
 {
-    "publishDate": "06/01/2011 12:00:00",
-    "magazineVersion": 14,
-    "numPages": 10,
-    "packageSize": 4046008,
+    "publishDate": "12/14/2026 12:00:00",
+    "magazineVersion": 15,
+    "numPages": 8,
+    "packageSize": 2354409,
     "results": [
-        {
-            "logicalPath": "common/apps/auctionmate/info.json",
-            "checksum": "2b21b2a72e8c5c06acc57ddc9e5dd77d",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__auctionmate__info.json",
-            "size": 169
-        },
-        {
-            "logicalPath": "common/apps/bing/info.json",
-            "checksum": "af3fe485cf9d64d9c65789fe56adae99",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__bing__info.json",
-            "size": 143
-        },
-        {
-            "logicalPath": "common/apps/birds/info.json",
-            "checksum": "5df330c3686bbbe027d81ad585786b23",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__birds__info.json",
-            "size": 143
-        },
-        {
-            "logicalPath": "common/apps/box/info.json",
-            "checksum": "3f158f61f58054387faa0b566577ec06",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__box__info.json",
-            "size": 139
-        },
-        {
-            "logicalPath": "common/apps/coolclock/info.json",
-            "checksum": "a00b649e6bc53ee8317f6b1c6167a2e5",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__coolclock__info.json",
-            "size": 148
-        },
-        {
-            "logicalPath": "common/apps/epicurious/info.json",
-            "checksum": "7c1059b9a096a454f735bddb9263ce3a",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__epicurious__info.json",
-            "size": 150
-        },
-        {
-            "logicalPath": "common/apps/facebook/info.json",
-            "checksum": "748decef34c0792c1ee9e1f0bb49a4d1",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__facebook__info.json",
-            "size": 152
-        },
-        {
-            "logicalPath": "common/apps/iheartradio/info.json",
-            "checksum": "c5f16ab886414c3377600b08843da1a6",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__iheartradio__info.json",
-            "size": 141
-        },
-        {
-            "logicalPath": "common/apps/khanacademy/info.json",
-            "checksum": "b29c6013dabf11c2a991583800e8136e",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__khanacademy__info.json",
-            "size": 141
-        },
-        {
-            "logicalPath": "common/apps/kindle/info.json",
-            "checksum": "7a31dcc52f400cca4d26ce7ad0b5399c",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__kindle__info.json",
-            "size": 145
-        },
-        {
-            "logicalPath": "common/apps/moodagent/info.json",
-            "checksum": "4c468c58469f8a8f3cbcae0773cd6948",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__moodagent__info.json",
-            "size": 145
-        },
-        {
-            "logicalPath": "common/apps/moviestore/info.json",
-            "checksum": "9505ba980fd7dcc0166f0e91ab3e280c",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__moviestore__info.json",
-            "size": 149
-        },
-        {
-            "logicalPath": "common/apps/needforspeed/info.json",
-            "checksum": "c8bd2a8f0108b66d1b39043a4a70499e",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__needforspeed__info.json",
-            "size": 149
-        },
-        {
-            "logicalPath": "common/apps/pandora/info.json",
-            "checksum": "496b4da890ed45f3a3ce32e1d6209d8e",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__pandora__info.json",
-            "size": 142
-        },
-        {
-            "logicalPath": "common/apps/pennant/info.json",
-            "checksum": "bc85e8ff626467f81fc4a7bf99eaf086",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__pennant__info.json",
-            "size": 151
-        },
-        {
-            "logicalPath": "common/apps/pressreader/info.json",
-            "checksum": "ee4a77936b044ef95e11623688b718c2",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__pressreader__info.json",
-            "size": 157
-        },
-        {
-            "logicalPath": "common/apps/quellhd/info.json",
-            "checksum": "bfe953841905ec08303c96345a4d0db9",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__quellhd__info.json",
-            "size": 153
-        },
-        {
-            "logicalPath": "common/apps/quickoffice/info.json",
-            "checksum": "6baedecaf09aa17a1dee4ea8f2ea0387",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__quickoffice__info.json",
-            "size": 147
-        },
-        {
-            "logicalPath": "common/apps/royaloperahouse/info.json",
-            "checksum": "47c11dc5bb3e3a106749c62c6c08f17f",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__royaloperahouse__info.json",
-            "size": 142
-        },
-        {
-            "logicalPath": "common/apps/scrollmotion/info.json",
-            "checksum": "54490698d2f150b3c44118d97eddf4e8",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__scrollmotion__info.json",
-            "size": 156
-        },
-        {
-            "logicalPath": "common/apps/soolos/info.json",
-            "checksum": "017ff0b26805f440c7ff8a48125f9b13",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__soolos__info.json",
-            "size": 145
-        },
-        {
-            "logicalPath": "common/apps/ted/info.json",
-            "checksum": "91d99077fad881abbe8e9c282fa7acda",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__ted__info.json",
-            "size": 144
-        },
-        {
-            "logicalPath": "common/apps/translator/info.json",
-            "checksum": "9c12fff34e0f5c98dfb0151103cb99d2",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__translator__info.json",
-            "size": 154
-        },
-        {
-            "logicalPath": "common/apps/tunein/info.json",
-            "checksum": "1dc201d9fa9270668f58cd199e1a51a0",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__tunein__info.json",
-            "size": 140
-        },
-        {
-            "logicalPath": "common/apps/weatherbug/info.json",
-            "checksum": "5cc2ec56187bac20cebbe53b99a937bd",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__weatherbug__info.json",
-            "size": 154
-        },
-        {
-            "logicalPath": "common/apps/wheretoeat/info.json",
-            "checksum": "3eb6fad502f45378d778d048b3f36024",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__apps__wheretoeat__info.json",
-            "size": 147
-        },
         {
             "logicalPath": "common/css/magazine.css",
             "checksum": "d41d8cd98f00b204e9800998ecf8427e",
             "section": "common",
             "type": "css",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__css__magazine.css",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__css__magazine.css",
             "size": 0
         },
         {
@@ -253,7 +19,7 @@
             "section": "common",
             "type": "css",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__css__page.css",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__css__page.css",
             "size": 17035
         },
         {
@@ -262,7 +28,7 @@
             "section": "common",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__images__left.png",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__images__left.png",
             "size": 1356
         },
         {
@@ -271,7 +37,7 @@
             "section": "common",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__images__portrait-full-gradient.png",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__images__portrait-full-gradient.png",
             "size": 3983
         },
         {
@@ -280,7 +46,7 @@
             "section": "common",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__images__portrait-gradient.png",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__images__portrait-gradient.png",
             "size": 213
         },
         {
@@ -289,7 +55,7 @@
             "section": "common",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__images__right.png",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__images__right.png",
             "size": 1399
         },
         {
@@ -298,7 +64,7 @@
             "section": "common",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__layouts__app.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__app.lo.js",
             "size": 232
         },
         {
@@ -307,7 +73,7 @@
             "section": "common",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__layouts__app_example.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__app_example.lo.js",
             "size": 486
         },
         {
@@ -316,17 +82,17 @@
             "section": "common",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__layouts__app_placeholder.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__app_placeholder.lo.js",
             "size": 372
         },
         {
             "logicalPath": "common/layouts/header.json",
-            "checksum": "96dd1bab60480fe4a177380b93b791d8",
+            "checksum": "fd71ff57d052619cd1dc4c6f1d384b6f",
             "section": "common",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__layouts__header.json",
-            "size": 32
+            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__header.json",
+            "size": 27
         },
         {
             "logicalPath": "common/layouts/landscapeHeader.lo.js",
@@ -334,7 +100,7 @@
             "section": "common",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__layouts__landscapeHeader.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__landscapeHeader.lo.js",
             "size": 134
         },
         {
@@ -343,7 +109,7 @@
             "section": "common",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/common__layouts__portraitHeader.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__portraitHeader.lo.js",
             "size": 134
         },
         {
@@ -352,26 +118,26 @@
             "section": "page0",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page0__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v15/page0__bindings.json",
             "size": 109
         },
         {
             "logicalPath": "page0/images/landscape-bg.jpg",
-            "checksum": "e188311dcee62a8524919a81b0bf8364",
+            "checksum": "465a0434d2fcb28325f14216c137ff5c",
             "section": "page0",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page0__images__landscape-bg.jpg",
-            "size": 158445
+            "physicalPath": "/media/internal/.pivot/en/v15/page0__images__landscape-bg.jpg",
+            "size": 224635
         },
         {
             "logicalPath": "page0/images/portrait-bg.jpg",
-            "checksum": "db8ff448b65e1bc03e0d25c01705b73a",
+            "checksum": "404f21b142e7eae4698fcb8563d4381a",
             "section": "page0",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page0__images__portrait-bg.jpg",
-            "size": 210772
+            "physicalPath": "/media/internal/.pivot/en/v15/page0__images__portrait-bg.jpg",
+            "size": 241110
         },
         {
             "logicalPath": "page0/landscape.lo.js",
@@ -379,7 +145,7 @@
             "section": "page0",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page0__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/page0__landscape.lo.js",
             "size": 146
         },
         {
@@ -388,7 +154,7 @@
             "section": "page0",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page0__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/page0__portrait.lo.js",
             "size": 144
         },
         {
@@ -397,134 +163,134 @@
             "section": "page1",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page1__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v15/page1__bindings.json",
             "size": 387
         },
         {
             "logicalPath": "page1/images/landscape-bg.jpg",
-            "checksum": "d8f9eaa1fbbf54b598ecc3587584f9eb",
+            "checksum": "69d38db26677faa4818cd8c6d0007d60",
             "section": "page1",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page1__images__landscape-bg.jpg",
-            "size": 177198
+            "physicalPath": "/media/internal/.pivot/en/v15/page1__images__landscape-bg.jpg",
+            "size": 140528
         },
         {
             "logicalPath": "page1/images/portrait-bg.jpg",
-            "checksum": "7a0772f5406f19a7b702fa41fbfae388",
+            "checksum": "31ea5444cd38910eeebb9e4493c3b517",
             "section": "page1",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page1__images__portrait-bg.jpg",
-            "size": 175229
+            "physicalPath": "/media/internal/.pivot/en/v15/page1__images__portrait-bg.jpg",
+            "size": 143469
         },
         {
             "logicalPath": "page1/landscape.lo.js",
-            "checksum": "432ee22f6551a2e67d18726814710ea8",
+            "checksum": "ba8b75bd8ce5e638c3ba2879cad3736d",
             "section": "page1",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page1__landscape.lo.js",
-            "size": 442
+            "physicalPath": "/media/internal/.pivot/en/v15/page1__landscape.lo.js",
+            "size": 368
         },
         {
             "logicalPath": "page1/portrait.lo.js",
-            "checksum": "a9aef6f17524cabbc95d59782c991f3b",
+            "checksum": "e5ec7030f99e37e7c32a75fa68f6a345",
             "section": "page1",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page1__portrait.lo.js",
-            "size": 439
+            "physicalPath": "/media/internal/.pivot/en/v15/page1__portrait.lo.js",
+            "size": 365
         },
         {
             "logicalPath": "page2/bindings.json",
-            "checksum": "10efa0b6cd8ecfe81e0f24cdd38a8da6",
+            "checksum": "7a799a0139cbda1f7fd2a5f5c1d45574",
             "section": "page2",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page2__bindings.json",
-            "size": 717
+            "physicalPath": "/media/internal/.pivot/en/v15/page2__bindings.json",
+            "size": 310
         },
         {
             "logicalPath": "page2/images/landscape-bg.jpg",
-            "checksum": "8dccafd7718b0dda73df6623bed90034",
+            "checksum": "f2d2509654dfc8ce730a33f2bce64695",
             "section": "page2",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page2__images__landscape-bg.jpg",
-            "size": 155819
+            "physicalPath": "/media/internal/.pivot/en/v15/page2__images__landscape-bg.jpg",
+            "size": 151521
         },
         {
             "logicalPath": "page2/images/portrait-bg.jpg",
-            "checksum": "bf5ce137512cf5eff4896aa085c7570f",
+            "checksum": "9681ddc9420c38d1b3732a25d0cef78a",
             "section": "page2",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page2__images__portrait-bg.jpg",
-            "size": 156107
+            "physicalPath": "/media/internal/.pivot/en/v15/page2__images__portrait-bg.jpg",
+            "size": 151953
         },
         {
             "logicalPath": "page2/landscape.lo.js",
-            "checksum": "ca72a54e2d6b0b7875ced79237d36654",
+            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
             "section": "page2",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page2__landscape.lo.js",
-            "size": 2355
+            "physicalPath": "/media/internal/.pivot/en/v15/page2__landscape.lo.js",
+            "size": 306
         },
         {
             "logicalPath": "page2/portrait.lo.js",
-            "checksum": "96ed661e0e77992abfa2e7aae620bf60",
+            "checksum": "69c6bbea9853c4cf137782c28cf38019",
             "section": "page2",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page2__portrait.lo.js",
-            "size": 2353
+            "physicalPath": "/media/internal/.pivot/en/v15/page2__portrait.lo.js",
+            "size": 303
         },
         {
             "logicalPath": "page3/bindings.json",
-            "checksum": "7b9ff42227289a1c8c7df1d05377bad1",
+            "checksum": "e87912c395f285ea2549d2107e6fed98",
             "section": "page3",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page3__bindings.json",
-            "size": 414
+            "physicalPath": "/media/internal/.pivot/en/v15/page3__bindings.json",
+            "size": 310
         },
         {
             "logicalPath": "page3/images/landscape-bg.jpg",
-            "checksum": "07caeef094aa7b285e9a772385794531",
+            "checksum": "fb41b6107abb00aa230abca15a521472",
             "section": "page3",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page3__images__landscape-bg.jpg",
-            "size": 226970
+            "physicalPath": "/media/internal/.pivot/en/v15/page3__images__landscape-bg.jpg",
+            "size": 123925
         },
         {
             "logicalPath": "page3/images/portrait-bg.jpg",
-            "checksum": "5f062fab2ea4fca7eb5226ccec079037",
+            "checksum": "3a8467211434fd6cb07f7d25773cd91a",
             "section": "page3",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page3__images__portrait-bg.jpg",
-            "size": 267695
+            "physicalPath": "/media/internal/.pivot/en/v15/page3__images__portrait-bg.jpg",
+            "size": 126134
         },
         {
             "logicalPath": "page3/landscape.lo.js",
-            "checksum": "555b8f5117dcfafc9715b67377e9f11e",
+            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
             "section": "page3",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page3__landscape.lo.js",
-            "size": 1182
+            "physicalPath": "/media/internal/.pivot/en/v15/page3__landscape.lo.js",
+            "size": 306
         },
         {
             "logicalPath": "page3/portrait.lo.js",
-            "checksum": "038695904f94aeb49055b9f0d2c2784d",
+            "checksum": "69c6bbea9853c4cf137782c28cf38019",
             "section": "page3",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page3__portrait.lo.js",
-            "size": 1188
+            "physicalPath": "/media/internal/.pivot/en/v15/page3__portrait.lo.js",
+            "size": 303
         },
         {
             "logicalPath": "page4/bindings.json",
@@ -532,26 +298,26 @@
             "section": "page4",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page4__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v15/page4__bindings.json",
             "size": 310
         },
         {
             "logicalPath": "page4/images/landscape-bg.jpg",
-            "checksum": "d6ae5e450c0f132ad4c9bc0e2a94b70e",
+            "checksum": "f23d489e2775b9a1ce00bce03a42ebf9",
             "section": "page4",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page4__images__landscape-bg.jpg",
-            "size": 391529
+            "physicalPath": "/media/internal/.pivot/en/v15/page4__images__landscape-bg.jpg",
+            "size": 131530
         },
         {
             "logicalPath": "page4/images/portrait-bg.jpg",
-            "checksum": "714790307d00d5a3c3e114fe67562b40",
+            "checksum": "48c2fccd1bd1fd8b868f48cf83342bd0",
             "section": "page4",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page4__images__portrait-bg.jpg",
-            "size": 404744
+            "physicalPath": "/media/internal/.pivot/en/v15/page4__images__portrait-bg.jpg",
+            "size": 138790
         },
         {
             "logicalPath": "page4/landscape.lo.js",
@@ -559,7 +325,7 @@
             "section": "page4",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page4__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/page4__landscape.lo.js",
             "size": 306
         },
         {
@@ -568,233 +334,143 @@
             "section": "page4",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page4__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v15/page4__portrait.lo.js",
             "size": 303
         },
         {
             "logicalPath": "page5/bindings.json",
-            "checksum": "bc01e94906a41cfb298cf71847a83b5c",
+            "checksum": "1e8c53b6185c468c2ba5340399a99280",
             "section": "page5",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page5__bindings.json",
-            "size": 460
+            "physicalPath": "/media/internal/.pivot/en/v15/page5__bindings.json",
+            "size": 310
         },
         {
             "logicalPath": "page5/images/landscape-bg.jpg",
-            "checksum": "5da659f667be7fe3a2aba602eb7bcf3f",
+            "checksum": "15615cd956130b68355d99ef86cbf67a",
             "section": "page5",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page5__images__landscape-bg.jpg",
-            "size": 192222
+            "physicalPath": "/media/internal/.pivot/en/v15/page5__images__landscape-bg.jpg",
+            "size": 126344
         },
         {
             "logicalPath": "page5/images/portrait-bg.jpg",
-            "checksum": "ae56a71c2bf38f1fa4b866b6dadef3ba",
+            "checksum": "10ca30b84da8500b07522b5b880dc93d",
             "section": "page5",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page5__images__portrait-bg.jpg",
-            "size": 186332
+            "physicalPath": "/media/internal/.pivot/en/v15/page5__images__portrait-bg.jpg",
+            "size": 124508
         },
         {
             "logicalPath": "page5/landscape.lo.js",
-            "checksum": "f284422a7cdf8459cba14fefcef3223f",
+            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
             "section": "page5",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page5__landscape.lo.js",
-            "size": 452
+            "physicalPath": "/media/internal/.pivot/en/v15/page5__landscape.lo.js",
+            "size": 306
         },
         {
             "logicalPath": "page5/portrait.lo.js",
-            "checksum": "05b4726390c11ed3930259424b1b846f",
+            "checksum": "69c6bbea9853c4cf137782c28cf38019",
             "section": "page5",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page5__portrait.lo.js",
-            "size": 449
+            "physicalPath": "/media/internal/.pivot/en/v15/page5__portrait.lo.js",
+            "size": 303
         },
         {
             "logicalPath": "page6/bindings.json",
-            "checksum": "3a8216b4d12a831b951ab1688a933145",
+            "checksum": "2d9d4494d220788971f12399940070c7",
             "section": "page6",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page6__bindings.json",
-            "size": 606
+            "physicalPath": "/media/internal/.pivot/en/v15/page6__bindings.json",
+            "size": 310
         },
         {
             "logicalPath": "page6/images/landscape-bg.jpg",
-            "checksum": "758c465483b6748ae3dee802059d1d8c",
+            "checksum": "d15bf51a4d0c54b227db634151c6ebcf",
             "section": "page6",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page6__images__landscape-bg.jpg",
-            "size": 209643
+            "physicalPath": "/media/internal/.pivot/en/v15/page6__images__landscape-bg.jpg",
+            "size": 105330
         },
         {
             "logicalPath": "page6/images/portrait-bg.jpg",
-            "checksum": "0adcaee6f65f05bcb8848e75a163b954",
+            "checksum": "24c49d4c906f855fc96e7a8a5bce0d7f",
             "section": "page6",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page6__images__portrait-bg.jpg",
-            "size": 197266
+            "physicalPath": "/media/internal/.pivot/en/v15/page6__images__portrait-bg.jpg",
+            "size": 106956
         },
         {
             "logicalPath": "page6/landscape.lo.js",
-            "checksum": "64973b0a0c2f114c6f8c63da155d1d99",
+            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
             "section": "page6",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page6__landscape.lo.js",
-            "size": 742
+            "physicalPath": "/media/internal/.pivot/en/v15/page6__landscape.lo.js",
+            "size": 306
         },
         {
             "logicalPath": "page6/portrait.lo.js",
-            "checksum": "a683a9546aa9723db47296c97e356a5e",
+            "checksum": "69c6bbea9853c4cf137782c28cf38019",
             "section": "page6",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page6__portrait.lo.js",
-            "size": 739
+            "physicalPath": "/media/internal/.pivot/en/v15/page6__portrait.lo.js",
+            "size": 303
         },
         {
             "logicalPath": "page7/bindings.json",
-            "checksum": "5fb18eb135f65d114a5901c58954cb4c",
+            "checksum": "04176387c5ccb74f304ac6afb64529eb",
             "section": "page7",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page7__bindings.json",
-            "size": 453
+            "physicalPath": "/media/internal/.pivot/en/v15/page7__bindings.json",
+            "size": 310
         },
         {
             "logicalPath": "page7/images/landscape-bg.jpg",
-            "checksum": "3b351762cd025870914191ed0ebc84ca",
+            "checksum": "3e96267ba52968392f85f87cfa436244",
             "section": "page7",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page7__images__landscape-bg.jpg",
-            "size": 204034
+            "physicalPath": "/media/internal/.pivot/en/v15/page7__images__landscape-bg.jpg",
+            "size": 136732
         },
         {
             "logicalPath": "page7/images/portrait-bg.jpg",
-            "checksum": "697ef2c814f95bfb225755ec17cae79b",
+            "checksum": "7163901cb768d1abf6934a06fda3e12a",
             "section": "page7",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page7__images__portrait-bg.jpg",
-            "size": 203662
+            "physicalPath": "/media/internal/.pivot/en/v15/page7__images__portrait-bg.jpg",
+            "size": 148540
         },
         {
             "logicalPath": "page7/landscape.lo.js",
-            "checksum": "7917f473878c96b449d979ebd745ce0a",
+            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
             "section": "page7",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page7__landscape.lo.js",
-            "size": 452
+            "physicalPath": "/media/internal/.pivot/en/v15/page7__landscape.lo.js",
+            "size": 306
         },
         {
             "logicalPath": "page7/portrait.lo.js",
-            "checksum": "90ad5a7f6cb6608fac40cd4a5fa8f784",
+            "checksum": "69c6bbea9853c4cf137782c28cf38019",
             "section": "page7",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page7__portrait.lo.js",
-            "size": 449
-        },
-        {
-            "logicalPath": "page8/bindings.json",
-            "checksum": "49de221460b854aaf89da8d2c354258d",
-            "section": "page8",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page8__bindings.json",
-            "size": 2168
-        },
-        {
-            "logicalPath": "page8/images/landscape-bg.jpg",
-            "checksum": "f3b762477bdbd679f3ab09ebc357e7cf",
-            "section": "page8",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page8__images__landscape-bg.jpg",
-            "size": 66179
-        },
-        {
-            "logicalPath": "page8/images/portrait-bg.jpg",
-            "checksum": "f06119c48ae5b8fad9812238f33c7858",
-            "section": "page8",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page8__images__portrait-bg.jpg",
-            "size": 50870
-        },
-        {
-            "logicalPath": "page8/landscape.lo.js",
-            "checksum": "a75843bc799dce0449f32b73ac15255f",
-            "section": "page8",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page8__landscape.lo.js",
-            "size": 2634
-        },
-        {
-            "logicalPath": "page8/portrait.lo.js",
-            "checksum": "cad8b1f68108c877a75286bab566934b",
-            "section": "page8",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page8__portrait.lo.js",
-            "size": 2796
-        },
-        {
-            "logicalPath": "page9/bindings.json",
-            "checksum": "20982bac8ad1fb220dc789d23544cf1b",
-            "section": "page9",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page9__bindings.json",
-            "size": 363
-        },
-        {
-            "logicalPath": "page9/images/landscape-bg.jpg",
-            "checksum": "08a8873f866f3536ad99a85db39b75bc",
-            "section": "page9",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page9__images__landscape-bg.jpg",
-            "size": 184085
-        },
-        {
-            "logicalPath": "page9/images/portrait-bg.jpg",
-            "checksum": "4f58917e8f2393f2bbc3114c59ceb34c",
-            "section": "page9",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page9__images__portrait-bg.jpg",
-            "size": 173670
-        },
-        {
-            "logicalPath": "page9/landscape.lo.js",
-            "checksum": "f3dce807a5a64583817b08b5539ab0ba",
-            "section": "page9",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page9__landscape.lo.js",
-            "size": 380
-        },
-        {
-            "logicalPath": "page9/portrait.lo.js",
-            "checksum": "76b569bb0cfa5242fa7e2b99f61049ec",
-            "section": "page9",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v14/page9__portrait.lo.js",
-            "size": 377
+            "physicalPath": "/media/internal/.pivot/en/v15/page7__portrait.lo.js",
+            "size": 303
         }
     ]
 }

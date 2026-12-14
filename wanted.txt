@@ -1,15 +1,12 @@
-com.sven-ziegler.meorg_2.1.2.ipk
 com.ctladvance.magnumfree_0.9.981_all.ipk
 com.codecrunch.app.ncognito_1.3.5_all.ipk
 com.calab.slashdot_0.0.2_all.ipk
-com.mobiledreams.onceochosetenta_1.0.4_all.ipk
 com.mobifusion.mobirdr.partydrinks_1.0.0_all.ipk
 com.mobifusion.mobirdr.soupchilirecipes_1.0.0_all.ipk
 com.hollandnumerics.beerlist_1.6.0_all.ipk
 com.hollandnumerics.beerlist3_2.0.0_all.ipk
 com.haui.touchdial_1.3.1_all.ipk
 com.minderleister.bundesligalive_0.0.6_all.ipk
-com.minderleister.bundesligalive11_1.0.1_all.ipk
 com.infiniteappz.tvguide_1.2.0_all.ipk
 ryan.gahl.1plus1calculator.tp_1.0.3_all.ipk
 com.appbookshop.epub.10ideasforacozynightathome_1.0.0_all.ipk
@@ -25,6 +22,7 @@ com.ximad.bibleverses_1.1.2_all.ipk
 com.cannytech.100movies_1.0.0_all.ipk
 com.cannytech.100novels_1.0.0_all.ipk
 com.appbookshop.generatingquickcash_1.0.0_all.ipk
+com.mobiledreams.onceochosetenta_1.0.4_all.ipk
 com.infiniteappz.12minrun_1.1.0_all.ipk
 com.scrollmotion.sesamestreet_1.0.1_all.ipk
 com.smartkidsontherun.123trace_3.0.1_all.ipk
@@ -40,7 +38,6 @@ com.appbookshop.ultimatebeautysecrets_1.0.0_all.ipk
 com.demetrygutierrez.app.16candles_1.1.0_all.ipk
 com.appible.2br02baudio_1.0.0_all.ipk
 com.appible.2br02baudiotext_1.0.0_all.ipk
-com.minderleister.2bundesligalive11_1.0.1_all.ipk
 com.infiniteappz.20chinups_1.3.0_all.ipk
 com.mobifusion.mobirdr.20000leaguesunderthesea_1.0.0_all.ipk
 com.mobifusion.mobirdr.200chineserecipes_1.1.0_all.ipk
@@ -317,6 +314,7 @@ com.soundboardmasters.americasongssoundboard_1.1.3_all.ipk
 com.soundboardmasters.americanpiesoundboard_1.1.3_all.ipk
 com.zoosware.asl2_1.0.0_all.ipk
 com.naggel.flag-ir_1.0.0_all.ipk
+de.tamspalm.amigo2_2.2.1_all.ipk
 com.brighthouselabs.amishrecipes_1.0.0_all.ipk
 com.hawkinsoft.amplitude_1.0.7_all.ipk
 com.dblpartners.amsn_1.0.4_all.ipk
@@ -658,7 +656,6 @@ com.juraflorin.shoppinglist_1.1.1_all.ipk
 com.dijit.beto_2.0.2_all.ipk
 com.jasongiovannelli.solitaire_1.4.0_all.ipk
 com.realtechvr.app.badseeds_1.2.0_all.ipk
-de.omoco.bibahn_1.1.0_all.ipk
 com.webozapps.biblereader-asv_1.5.0_all.ipk
 com.webozapps.biblereader-kjv_1.5.0_all.ipk
 com.webozapps.biblereaderlite_1.2.0_all.ipk
@@ -667,7 +664,6 @@ com.mobifusion.mobirdr.bibleinitalian_1.1.0_all.ipk
 com.webozapps.biblereader-dictionary_1.2.0_all.ipk
 com.eclecticdesignstudio.biblereaderplus_1.6.5_all.ipk
 com.amazing.bibletrivia_1.1.0_all.ipk
-de.zefanjas.biblezhdpro_1.2.0_all.ipk
 de.zefanjas.biblezpro_1.1.2_all.ipk
 com.webozapps.biblereader-rvr_1.0.1_all.ipk
 com.scrollmotion.bigbirdsnest_1.0.1_all.ipk
@@ -869,6 +865,8 @@ com.appbookshop.epub.howtostartyourownbackyardgreenhouse_1.0.0_all.ipk
 com.buildasearch.search.app_1.1.0_all.ipk
 com.appbookshop.epub.buildmusclemassquickly_1.0.0_all.ipk
 com.jaygeiger.bullbingo_1.0.4_all.ipk
+com.minderleister.bundesligalive11_1.0.1_all.ipk
+com.minderleister.2bundesligalive11_1.0.1_all.ipk
 com.minderleister.bundesligatabelle11_1.0.0_all.ipk
 com.kuhlmanation.bunny1_1.0.1_all.ipk
 com.handmark.mpp.thetimesnews_2.0700.13743-rc.ipk
@@ -1727,6 +1725,7 @@ com.appible.fablesinslangaudio_1.0.5_all.ipk
 com.cannytechnologies.facememory_1.0.0_all.ipk
 com.chickenfarm.facemorpher_1.2.0_all.ipk
 com.appible.faerylandsofthesouthseasaudio_1.0.0_all.ipk
+com.appbookshop.epub.storiesforchildren_1.0.0_all.ipk
 com.appbookshop.fairytalesbrothersgrimm_1.0.0_all.ipk
 com.kargesoftware.falle.hd.pro_1.3.481_all.ipk
 com.kargesoftware.falle.pro_1.3.481_all.ipk
@@ -3021,7 +3020,6 @@ com.brighthouselabs.mennoniterecipes_1.0.0_all.ipk
 com.cellhigh.menopausediary_1.0.1_all.ipk
 com.mensaapp.webos_1.0.5_all.ipk
 com.openmerchantaccount.mensajetexto_1.0.0_all.ipk
-de.omoco.mensaplanbi_1.1.5_all.ipk
 com.efrac.menstrovcalendar_3.21.0_all.ipk
 com.appible.mentalefficiencyandotherhintstomenandwomenaudio_1.0.0_all.ipk
 com.appible.mentalefficiencyandotherhintstomenandwomenaudiotext_1.0.0_all.ipk
@@ -3444,6 +3442,7 @@ com.handmark.mpp.ocregister_2.0700.13651-rc.ipk
 com.fr.useradgents.warner.orangemecanique_1.1.2_all.ipk
 com.aplusapps.orchtuner_1.4.0_all.ipk
 com.quizmine.organicchemistrytab_1.0.0_all.ipk
+com.sven-ziegler.meorg_2.1.2.ipk
 com.sven-ziegler.meorg-trial_2.0.2_all.ipk
 com.petitfute.orleans_1.1.0_all.ipk
 com.appible.oroonokoortheroyalslaveaudio_1.0.0_all.ipk
@@ -3930,7 +3929,6 @@ com.brighthouselabs.raymondchandlerquotes_1.1.0_all.ipk
 com.discipleskies.razorbrain_4.0.0_all.ipk
 com.centeraxis.readingmusicquiz_1.0.7_all.ipk
 com.noteday.readlist_1.0.0_all.ipk
-com.gmail.ollyli.readme_1.0.1_all.ipk
 com.galeforcemobile.ronaldreagan_1.0.0_all.ipk
 com.dblpartners.realtorprepstandard_1.0.3_all.ipk
 com.dblpartners.productionfileforrevocab_1.0.3_all.ipk
@@ -4129,6 +4127,7 @@ com.galeforcemobile.scifi_1.0.0_all.ipk
 com.minderleister.calculatorscientific_1.0.1_all.ipk
 com.warlord.calculatesci_5.0.0_all.ipk
 de.arkandos.calculator_1.2.4_all.ipk
+nl.i-marco.app.scientificcalculatorapp_1.0.45_all.ipk
 com.fr.useradgents.warner.scooby_1.0.2_all.ipk
 com.tiqtech.scorekeeper_1.1.0_all.ipk
 com.apptechies.scoreboard_1.1.0_all.ipk
@@ -4581,7 +4580,6 @@ com.pixilabs.ttrlite_1.0.6_all.ipk
 com.pixilabs.ttrlitehd_1.0.6_all.ipk
 com.onecrayon.touchnote_1.3.1_all.ipk
 com.binarystorm.taptop_1.0.4_all.ipk
-com.onecrayon.tapwatch.webos_1.0.1_all.ipk
 com.jtrsoftworks.targetweightloss_1.0.0_all.ipk
 com.appible.tarzanoftheapesaudio_1.0.0_all.ipk
 com.appible.tarzanoftheapesaudiotext_1.0.0_all.ipk
@@ -5354,7 +5352,6 @@ com.millionauthors.smsoft.touchpaint_1.0.0_all.ipk
 com.capricapublishing.tpgreek_0.0.1_all.ipk
 com.manascoding.tskydrive_1.0.3_all.ipk
 com.manascoding.tsugarsync_1.0.0_all.ipk
-com.manascoding.ttexteditor_1.1.0_all.ipk
 com.ark.touchsab_1.5.1_all.ipk
 com.jasonteplitz.app.exhibitionweather_1.2.0_all.ipk
 com.petitfute.toulouse_1.1.0_all.ipk
