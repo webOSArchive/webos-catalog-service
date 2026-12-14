@@ -2,17 +2,8 @@
     "publishDate": "12/14/2026 12:00:00",
     "magazineVersion": 15,
     "numPages": 8,
-    "packageSize": 2395682,
+    "packageSize": 2383505,
     "results": [
-        {
-            "logicalPath": "common/css/magazine.css",
-            "checksum": "d41d8cd98f00b204e9800998ecf8427e",
-            "section": "common",
-            "type": "css",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__css__magazine.css",
-            "size": 0
-        },
         {
             "logicalPath": "common/css/page.css",
             "checksum": "fc03fc09c05ea4af39f4ae4d96f1bef6",
@@ -21,96 +12,6 @@
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/common__css__page.css",
             "size": 17035
-        },
-        {
-            "logicalPath": "common/images/left.png",
-            "checksum": "09ed0d421811c7e3de9b3b16f303db2a",
-            "section": "common",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__images__left.png",
-            "size": 1356
-        },
-        {
-            "logicalPath": "common/images/portrait-full-gradient.png",
-            "checksum": "77196bd638c9424a71abf85e274cbdf9",
-            "section": "common",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__images__portrait-full-gradient.png",
-            "size": 3983
-        },
-        {
-            "logicalPath": "common/images/portrait-gradient.png",
-            "checksum": "c5b27a5b31ff573414d1c8caa13c76f0",
-            "section": "common",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__images__portrait-gradient.png",
-            "size": 213
-        },
-        {
-            "logicalPath": "common/images/right.png",
-            "checksum": "4358af1aa4ae663d32f6b2ffdfb7c277",
-            "section": "common",
-            "type": "image",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__images__right.png",
-            "size": 1399
-        },
-        {
-            "logicalPath": "common/layouts/app.lo.js",
-            "checksum": "e5de7d841410dcb9c322ef13cb59673b",
-            "section": "common",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__app.lo.js",
-            "size": 232
-        },
-        {
-            "logicalPath": "common/layouts/app_example.lo.js",
-            "checksum": "ab4b6c2669e2d4521646879a11f99b6d",
-            "section": "common",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__app_example.lo.js",
-            "size": 486
-        },
-        {
-            "logicalPath": "common/layouts/app_placeholder.lo.js",
-            "checksum": "095cd7747d61eb936d3f381cdfc1cf82",
-            "section": "common",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__app_placeholder.lo.js",
-            "size": 372
-        },
-        {
-            "logicalPath": "common/layouts/header.json",
-            "checksum": "fd71ff57d052619cd1dc4c6f1d384b6f",
-            "section": "common",
-            "type": "binding",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__header.json",
-            "size": 27
-        },
-        {
-            "logicalPath": "common/layouts/landscapeHeader.lo.js",
-            "checksum": "67f7f808d8e97227cf57f45d1cb273af",
-            "section": "common",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__landscapeHeader.lo.js",
-            "size": 134
-        },
-        {
-            "logicalPath": "common/layouts/portraitHeader.lo.js",
-            "checksum": "67f7f808d8e97227cf57f45d1cb273af",
-            "section": "common",
-            "type": "layout",
-            "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__layouts__portraitHeader.lo.js",
-            "size": 134
         },
         {
             "logicalPath": "page0/bindings.json",
@@ -159,12 +60,12 @@
         },
         {
             "logicalPath": "page1/bindings.json",
-            "checksum": "37c2159d8956eb0deef92aaeeec3d678",
+            "checksum": "74301c8d8fa1dc7fe6b88eb99e1ba017",
             "section": "page1",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page1__bindings.json",
-            "size": 387
+            "size": 109
         },
         {
             "logicalPath": "page1/images/landscape-bg.jpg",
@@ -186,30 +87,30 @@
         },
         {
             "logicalPath": "page1/landscape.lo.js",
-            "checksum": "ba8b75bd8ce5e638c3ba2879cad3736d",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page1",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page1__landscape.lo.js",
-            "size": 368
+            "size": 146
         },
         {
             "logicalPath": "page1/portrait.lo.js",
-            "checksum": "e5ec7030f99e37e7c32a75fa68f6a345",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page1",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page1__portrait.lo.js",
-            "size": 365
+            "size": 144
         },
         {
             "logicalPath": "page2/bindings.json",
-            "checksum": "7a799a0139cbda1f7fd2a5f5c1d45574",
+            "checksum": "3b6af2255544d65a1cb5acca2f51b929",
             "section": "page2",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page2__bindings.json",
-            "size": 310
+            "size": 109
         },
         {
             "logicalPath": "page2/images/landscape-bg.jpg",
@@ -231,30 +132,30 @@
         },
         {
             "logicalPath": "page2/landscape.lo.js",
-            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page2",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page2__landscape.lo.js",
-            "size": 306
+            "size": 146
         },
         {
             "logicalPath": "page2/portrait.lo.js",
-            "checksum": "69c6bbea9853c4cf137782c28cf38019",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page2",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page2__portrait.lo.js",
-            "size": 303
+            "size": 144
         },
         {
             "logicalPath": "page3/bindings.json",
-            "checksum": "e87912c395f285ea2549d2107e6fed98",
+            "checksum": "9d4895d458941d581943f37e96cd32bf",
             "section": "page3",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page3__bindings.json",
-            "size": 310
+            "size": 109
         },
         {
             "logicalPath": "page3/images/landscape-bg.jpg",
@@ -276,30 +177,30 @@
         },
         {
             "logicalPath": "page3/landscape.lo.js",
-            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page3",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page3__landscape.lo.js",
-            "size": 306
+            "size": 146
         },
         {
             "logicalPath": "page3/portrait.lo.js",
-            "checksum": "69c6bbea9853c4cf137782c28cf38019",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page3",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page3__portrait.lo.js",
-            "size": 303
+            "size": 144
         },
         {
             "logicalPath": "page4/bindings.json",
-            "checksum": "fcf336d4b85e39da83b08ff33ac0a99c",
+            "checksum": "0139aec188e375eb4c51af57be1f1888",
             "section": "page4",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page4__bindings.json",
-            "size": 310
+            "size": 109
         },
         {
             "logicalPath": "page4/images/landscape-bg.jpg",
@@ -321,30 +222,30 @@
         },
         {
             "logicalPath": "page4/landscape.lo.js",
-            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page4",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page4__landscape.lo.js",
-            "size": 306
+            "size": 146
         },
         {
             "logicalPath": "page4/portrait.lo.js",
-            "checksum": "69c6bbea9853c4cf137782c28cf38019",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page4",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page4__portrait.lo.js",
-            "size": 303
+            "size": 144
         },
         {
             "logicalPath": "page5/bindings.json",
-            "checksum": "1e8c53b6185c468c2ba5340399a99280",
+            "checksum": "b25609b55e86c1178cdfb62f8dc88764",
             "section": "page5",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page5__bindings.json",
-            "size": 310
+            "size": 109
         },
         {
             "logicalPath": "page5/images/landscape-bg.jpg",
@@ -366,30 +267,30 @@
         },
         {
             "logicalPath": "page5/landscape.lo.js",
-            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page5",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page5__landscape.lo.js",
-            "size": 306
+            "size": 146
         },
         {
             "logicalPath": "page5/portrait.lo.js",
-            "checksum": "69c6bbea9853c4cf137782c28cf38019",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page5",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page5__portrait.lo.js",
-            "size": 303
+            "size": 144
         },
         {
             "logicalPath": "page6/bindings.json",
-            "checksum": "2d9d4494d220788971f12399940070c7",
+            "checksum": "c7f0270518e3d2cc0b9b7e03bc1b7cc1",
             "section": "page6",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page6__bindings.json",
-            "size": 310
+            "size": 109
         },
         {
             "logicalPath": "page6/images/landscape-bg.jpg",
@@ -411,30 +312,30 @@
         },
         {
             "logicalPath": "page6/landscape.lo.js",
-            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page6",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page6__landscape.lo.js",
-            "size": 306
+            "size": 146
         },
         {
             "logicalPath": "page6/portrait.lo.js",
-            "checksum": "69c6bbea9853c4cf137782c28cf38019",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page6",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page6__portrait.lo.js",
-            "size": 303
+            "size": 144
         },
         {
             "logicalPath": "page7/bindings.json",
-            "checksum": "04176387c5ccb74f304ac6afb64529eb",
+            "checksum": "04207590376c41394b83260158acefdf",
             "section": "page7",
             "type": "binding",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page7__bindings.json",
-            "size": 310
+            "size": 109
         },
         {
             "logicalPath": "page7/images/landscape-bg.jpg",
@@ -456,21 +357,21 @@
         },
         {
             "logicalPath": "page7/landscape.lo.js",
-            "checksum": "87ad44cd46f9373a4c322c89d20539a4",
+            "checksum": "59edf909bc22456e38605f87a4641de0",
             "section": "page7",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page7__landscape.lo.js",
-            "size": 306
+            "size": 146
         },
         {
             "logicalPath": "page7/portrait.lo.js",
-            "checksum": "69c6bbea9853c4cf137782c28cf38019",
+            "checksum": "19e834c0fbd6a494e41bfd5d471aa124",
             "section": "page7",
             "type": "layout",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page7__portrait.lo.js",
-            "size": 303
+            "size": 144
         }
     ]
 }

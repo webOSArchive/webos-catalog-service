@@ -3,100 +3,12 @@
     "magazineVersion": 15,
     "assets": [
         {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/css/magazine.css",
-            "targetFilename": "common__css__magazine.css",
-            "logicalPath": "common/css/magazine.css",
-            "type": "css",
-            "section": "common",
-            "size": 0
-        },
-        {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/css/page.css",
             "targetFilename": "common__css__page.css",
             "logicalPath": "common/css/page.css",
             "type": "css",
             "section": "common",
             "size": 17035
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/images/left.png",
-            "targetFilename": "common__images__left.png",
-            "logicalPath": "common/images/left.png",
-            "type": "image",
-            "section": "common",
-            "size": 1356
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/images/portrait-full-gradient.png",
-            "targetFilename": "common__images__portrait-full-gradient.png",
-            "logicalPath": "common/images/portrait-full-gradient.png",
-            "type": "image",
-            "section": "common",
-            "size": 3983
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/images/portrait-gradient.png",
-            "targetFilename": "common__images__portrait-gradient.png",
-            "logicalPath": "common/images/portrait-gradient.png",
-            "type": "image",
-            "section": "common",
-            "size": 213
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/images/right.png",
-            "targetFilename": "common__images__right.png",
-            "logicalPath": "common/images/right.png",
-            "type": "image",
-            "section": "common",
-            "size": 1399
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/layouts/app.lo.js",
-            "targetFilename": "common__layouts__app.lo.js",
-            "logicalPath": "common/layouts/app.lo.js",
-            "type": "layout",
-            "section": "common",
-            "size": 232
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/layouts/app_example.lo.js",
-            "targetFilename": "common__layouts__app_example.lo.js",
-            "logicalPath": "common/layouts/app_example.lo.js",
-            "type": "layout",
-            "section": "common",
-            "size": 486
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/layouts/app_placeholder.lo.js",
-            "targetFilename": "common__layouts__app_placeholder.lo.js",
-            "logicalPath": "common/layouts/app_placeholder.lo.js",
-            "type": "layout",
-            "section": "common",
-            "size": 372
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/layouts/header.json",
-            "targetFilename": "common__layouts__header.json",
-            "logicalPath": "common/layouts/header.json",
-            "type": "binding",
-            "section": "common",
-            "size": 27
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/layouts/landscapeHeader.lo.js",
-            "targetFilename": "common__layouts__landscapeHeader.lo.js",
-            "logicalPath": "common/layouts/landscapeHeader.lo.js",
-            "type": "layout",
-            "section": "common",
-            "size": 134
-        },
-        {
-            "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/common/layouts/portraitHeader.lo.js",
-            "targetFilename": "common__layouts__portraitHeader.lo.js",
-            "logicalPath": "common/layouts/portraitHeader.lo.js",
-            "type": "layout",
-            "section": "common",
-            "size": 134
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page0/bindings.json",
@@ -144,7 +56,7 @@
             "logicalPath": "page1/bindings.json",
             "type": "binding",
             "section": "page1",
-            "size": 387
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page1/images/landscape-bg.jpg",
@@ -168,7 +80,7 @@
             "logicalPath": "page1/landscape.lo.js",
             "type": "layout",
             "section": "page1",
-            "size": 368
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page1/portrait.lo.js",
@@ -176,7 +88,7 @@
             "logicalPath": "page1/portrait.lo.js",
             "type": "layout",
             "section": "page1",
-            "size": 365
+            "size": 144
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page2/bindings.json",
@@ -184,7 +96,7 @@
             "logicalPath": "page2/bindings.json",
             "type": "binding",
             "section": "page2",
-            "size": 310
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page2/images/landscape-bg.jpg",
@@ -208,7 +120,7 @@
             "logicalPath": "page2/landscape.lo.js",
             "type": "layout",
             "section": "page2",
-            "size": 306
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page2/portrait.lo.js",
@@ -216,7 +128,7 @@
             "logicalPath": "page2/portrait.lo.js",
             "type": "layout",
             "section": "page2",
-            "size": 303
+            "size": 144
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page3/bindings.json",
@@ -224,7 +136,7 @@
             "logicalPath": "page3/bindings.json",
             "type": "binding",
             "section": "page3",
-            "size": 310
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page3/images/landscape-bg.jpg",
@@ -248,7 +160,7 @@
             "logicalPath": "page3/landscape.lo.js",
             "type": "layout",
             "section": "page3",
-            "size": 306
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page3/portrait.lo.js",
@@ -256,7 +168,7 @@
             "logicalPath": "page3/portrait.lo.js",
             "type": "layout",
             "section": "page3",
-            "size": 303
+            "size": 144
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page4/bindings.json",
@@ -264,7 +176,7 @@
             "logicalPath": "page4/bindings.json",
             "type": "binding",
             "section": "page4",
-            "size": 310
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page4/images/landscape-bg.jpg",
@@ -288,7 +200,7 @@
             "logicalPath": "page4/landscape.lo.js",
             "type": "layout",
             "section": "page4",
-            "size": 306
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page4/portrait.lo.js",
@@ -296,7 +208,7 @@
             "logicalPath": "page4/portrait.lo.js",
             "type": "layout",
             "section": "page4",
-            "size": 303
+            "size": 144
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page5/bindings.json",
@@ -304,7 +216,7 @@
             "logicalPath": "page5/bindings.json",
             "type": "binding",
             "section": "page5",
-            "size": 310
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page5/images/landscape-bg.jpg",
@@ -328,7 +240,7 @@
             "logicalPath": "page5/landscape.lo.js",
             "type": "layout",
             "section": "page5",
-            "size": 306
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page5/portrait.lo.js",
@@ -336,7 +248,7 @@
             "logicalPath": "page5/portrait.lo.js",
             "type": "layout",
             "section": "page5",
-            "size": 303
+            "size": 144
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page6/bindings.json",
@@ -344,7 +256,7 @@
             "logicalPath": "page6/bindings.json",
             "type": "binding",
             "section": "page6",
-            "size": 310
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page6/images/landscape-bg.jpg",
@@ -368,7 +280,7 @@
             "logicalPath": "page6/landscape.lo.js",
             "type": "layout",
             "section": "page6",
-            "size": 306
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page6/portrait.lo.js",
@@ -376,7 +288,7 @@
             "logicalPath": "page6/portrait.lo.js",
             "type": "layout",
             "section": "page6",
-            "size": 303
+            "size": 144
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page7/bindings.json",
@@ -384,7 +296,7 @@
             "logicalPath": "page7/bindings.json",
             "type": "binding",
             "section": "page7",
-            "size": 310
+            "size": 109
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page7/images/landscape-bg.jpg",
@@ -408,7 +320,7 @@
             "logicalPath": "page7/landscape.lo.js",
             "type": "layout",
             "section": "page7",
-            "size": 306
+            "size": 146
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page7/portrait.lo.js",
@@ -416,7 +328,7 @@
             "logicalPath": "page7/portrait.lo.js",
             "type": "layout",
             "section": "page7",
-            "size": 303
+            "size": 144
         }
     ],
     "self": {
