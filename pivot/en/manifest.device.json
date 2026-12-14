@@ -112,7 +112,7 @@
             "logicalPath": "page0/images/landscape-bg.jpg",
             "type": "image",
             "section": "page0",
-            "size": 224635
+            "size": 244512
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page0/images/portrait-bg.jpg",
@@ -120,7 +120,7 @@
             "logicalPath": "page0/images/portrait-bg.jpg",
             "type": "image",
             "section": "page0",
-            "size": 241110
+            "size": 262506
         },
         {
             "sourceUrl": "https://appcatalog.webosarchive.org/pivot/en/v15/page0/landscape.lo.js",
