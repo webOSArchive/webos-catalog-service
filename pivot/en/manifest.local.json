@@ -2,7 +2,7 @@
     "publishDate": "12/14/2026 12:00:00",
     "magazineVersion": 15,
     "numPages": 8,
-    "packageSize": 2383505,
+    "packageSize": 2375037,
     "results": [
         {
             "logicalPath": "common/css/page.css",
@@ -159,21 +159,21 @@
         },
         {
             "logicalPath": "page3/images/landscape-bg.jpg",
-            "checksum": "fb41b6107abb00aa230abca15a521472",
+            "checksum": "778942e774d0abab51c3990864a60a05",
             "section": "page3",
             "type": "image",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page3__images__landscape-bg.jpg",
-            "size": 123925
+            "size": 120430
         },
         {
             "logicalPath": "page3/images/portrait-bg.jpg",
-            "checksum": "3a8467211434fd6cb07f7d25773cd91a",
+            "checksum": "35853af6bb19402a263602a32f0e383d",
             "section": "page3",
             "type": "image",
             "edition": 1,
             "physicalPath": "/media/internal/.pivot/en/v15/page3__images__portrait-bg.jpg",
-            "size": 126134
+            "size": 121161
         },
         {
             "logicalPath": "page3/landscape.lo.js",
