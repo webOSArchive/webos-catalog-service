@@ -1,8 +1,8 @@
 {
   "publicApplicationId": "com.palm.app.enyo-findapps",
   "description": "App Catalog for Enyo",
-  "version": "6.4.0",
-  "versionNote": "Fix Share links, add device support icons.",
+  "version": "6.5.0",
+  "versionNote": "Ratings and reviews are back! Encourage your fellow community members, and let others know what apps you love. This release also fixes layout issues on a variety of screen-sizes, and enables a brand new issue of Pivot Magazine, recapping everything we've accomplished so far!",
   "homeURL": "http://www.webosarchive.org",
   "supportURL": "http://appcatalog.webosarchive.org",
   "custsupportemail": "webosarchive@gmail.com",
@@ -10,7 +10,7 @@
   "copyright": "webOS Archive",
   "licenseURL": "MIT",
   "locale": "en_US",
-  "lastModifiedTime": "2026-06-10T01:15:19-04:00",
-  "filename": "http://stacks.webosarchive.org/feeds/modernize/ipkgs/com.palm.app.enyo-findapps_6.4.0_all.ipk",
+  "lastModifiedTime": "2026-12-16T01:15:19-04:00",
+  "filename": "http://stacks.webosarchive.org/feeds/modernize/ipkgs/com.palm.app.enyo-findapps_6.5.0_all.ipk",
   "originalFileName": "com.palm.app.enyo-findapps_6.0.2900_all.ipk"
 }
