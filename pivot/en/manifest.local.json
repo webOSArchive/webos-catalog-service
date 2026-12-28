@@ -1,8 +1,8 @@
 {
     "publishDate": "12/14/2026 12:00:00",
-    "magazineVersion": 15,
+    "magazineVersion": 16,
     "numPages": 8,
-    "packageSize": 2380480,
+    "packageSize": 2068586,
     "results": [
         {
             "logicalPath": "common/css/page.css",
@@ -10,7 +10,7 @@
             "section": "common",
             "type": "css",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/common__css__page.css",
+            "physicalPath": "/media/internal/.pivot/en/v16/common__css__page.css",
             "size": 17035
         },
         {
@@ -19,26 +19,26 @@
             "section": "page0",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page0__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page0__bindings.json",
             "size": 109
         },
         {
             "logicalPath": "page0/images/landscape-bg.jpg",
-            "checksum": "19e59433616a2c0198d52ace08784d6b",
+            "checksum": "1306e9088af1401177bddc05b9741d4f",
             "section": "page0",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page0__images__landscape-bg.jpg",
-            "size": 244512
+            "physicalPath": "/media/internal/.pivot/en/v16/page0__images__landscape-bg.jpg",
+            "size": 86148
         },
         {
             "logicalPath": "page0/images/portrait-bg.jpg",
-            "checksum": "6eb33c509da67cc8a23f583adf53539b",
+            "checksum": "c930a58c78eb8acb9a1acb031ffee267",
             "section": "page0",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page0__images__portrait-bg.jpg",
-            "size": 262506
+            "physicalPath": "/media/internal/.pivot/en/v16/page0__images__portrait-bg.jpg",
+            "size": 108976
         },
         {
             "logicalPath": "page0/landscape.lo.js",
@@ -46,7 +46,7 @@
             "section": "page0",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page0__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page0__landscape.lo.js",
             "size": 146
         },
         {
@@ -55,7 +55,7 @@
             "section": "page0",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page0__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page0__portrait.lo.js",
             "size": 144
         },
         {
@@ -64,7 +64,7 @@
             "section": "page1",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page1__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page1__bindings.json",
             "size": 109
         },
         {
@@ -73,7 +73,7 @@
             "section": "page1",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page1__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page1__images__landscape-bg.jpg",
             "size": 140528
         },
         {
@@ -82,7 +82,7 @@
             "section": "page1",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page1__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page1__images__portrait-bg.jpg",
             "size": 143469
         },
         {
@@ -91,7 +91,7 @@
             "section": "page1",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page1__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page1__landscape.lo.js",
             "size": 146
         },
         {
@@ -100,7 +100,7 @@
             "section": "page1",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page1__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page1__portrait.lo.js",
             "size": 144
         },
         {
@@ -109,7 +109,7 @@
             "section": "page2",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page2__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page2__bindings.json",
             "size": 109
         },
         {
@@ -118,7 +118,7 @@
             "section": "page2",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page2__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page2__images__landscape-bg.jpg",
             "size": 151123
         },
         {
@@ -127,7 +127,7 @@
             "section": "page2",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page2__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page2__images__portrait-bg.jpg",
             "size": 157794
         },
         {
@@ -136,7 +136,7 @@
             "section": "page2",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page2__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page2__landscape.lo.js",
             "size": 146
         },
         {
@@ -145,7 +145,7 @@
             "section": "page2",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page2__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page2__portrait.lo.js",
             "size": 144
         },
         {
@@ -154,7 +154,7 @@
             "section": "page3",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page3__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page3__bindings.json",
             "size": 109
         },
         {
@@ -163,7 +163,7 @@
             "section": "page3",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page3__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page3__images__landscape-bg.jpg",
             "size": 120430
         },
         {
@@ -172,7 +172,7 @@
             "section": "page3",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page3__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page3__images__portrait-bg.jpg",
             "size": 121161
         },
         {
@@ -181,7 +181,7 @@
             "section": "page3",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page3__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page3__landscape.lo.js",
             "size": 146
         },
         {
@@ -190,7 +190,7 @@
             "section": "page3",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page3__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page3__portrait.lo.js",
             "size": 144
         },
         {
@@ -199,7 +199,7 @@
             "section": "page4",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page4__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page4__bindings.json",
             "size": 109
         },
         {
@@ -208,7 +208,7 @@
             "section": "page4",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page4__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page4__images__landscape-bg.jpg",
             "size": 131530
         },
         {
@@ -217,7 +217,7 @@
             "section": "page4",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page4__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page4__images__portrait-bg.jpg",
             "size": 138790
         },
         {
@@ -226,7 +226,7 @@
             "section": "page4",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page4__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page4__landscape.lo.js",
             "size": 146
         },
         {
@@ -235,7 +235,7 @@
             "section": "page4",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page4__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page4__portrait.lo.js",
             "size": 144
         },
         {
@@ -244,7 +244,7 @@
             "section": "page5",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page5__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page5__bindings.json",
             "size": 109
         },
         {
@@ -253,7 +253,7 @@
             "section": "page5",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page5__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page5__images__landscape-bg.jpg",
             "size": 126344
         },
         {
@@ -262,7 +262,7 @@
             "section": "page5",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page5__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page5__images__portrait-bg.jpg",
             "size": 124508
         },
         {
@@ -271,7 +271,7 @@
             "section": "page5",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page5__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page5__landscape.lo.js",
             "size": 146
         },
         {
@@ -280,7 +280,7 @@
             "section": "page5",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page5__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page5__portrait.lo.js",
             "size": 144
         },
         {
@@ -289,7 +289,7 @@
             "section": "page6",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page6__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page6__bindings.json",
             "size": 109
         },
         {
@@ -298,7 +298,7 @@
             "section": "page6",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page6__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page6__images__landscape-bg.jpg",
             "size": 105330
         },
         {
@@ -307,7 +307,7 @@
             "section": "page6",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page6__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page6__images__portrait-bg.jpg",
             "size": 106956
         },
         {
@@ -316,7 +316,7 @@
             "section": "page6",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page6__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page6__landscape.lo.js",
             "size": 146
         },
         {
@@ -325,7 +325,7 @@
             "section": "page6",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page6__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page6__portrait.lo.js",
             "size": 144
         },
         {
@@ -334,7 +334,7 @@
             "section": "page7",
             "type": "binding",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page7__bindings.json",
+            "physicalPath": "/media/internal/.pivot/en/v16/page7__bindings.json",
             "size": 109
         },
         {
@@ -343,7 +343,7 @@
             "section": "page7",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page7__images__landscape-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page7__images__landscape-bg.jpg",
             "size": 136732
         },
         {
@@ -352,7 +352,7 @@
             "section": "page7",
             "type": "image",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page7__images__portrait-bg.jpg",
+            "physicalPath": "/media/internal/.pivot/en/v16/page7__images__portrait-bg.jpg",
             "size": 148540
         },
         {
@@ -361,7 +361,7 @@
             "section": "page7",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page7__landscape.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page7__landscape.lo.js",
             "size": 146
         },
         {
@@ -370,7 +370,7 @@
             "section": "page7",
             "type": "layout",
             "edition": 1,
-            "physicalPath": "/media/internal/.pivot/en/v15/page7__portrait.lo.js",
+            "physicalPath": "/media/internal/.pivot/en/v16/page7__portrait.lo.js",
             "size": 144
         }
     ]
