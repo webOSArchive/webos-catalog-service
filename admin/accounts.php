@@ -216,29 +216,36 @@ include 'includes/header.php';
 <?php endif; ?>
 
 <style>
+.accounts-table th, .accounts-table td { padding-left: 10px; padding-right: 10px; }
+.accounts-table th:first-child, .accounts-table td:first-child { padding-left: 20px; }
 .accounts-table td { vertical-align: top; }
+.accounts-table .account { min-width: 280px; }
 .accounts-table .sub { display: block; color: #777; font-size: 0.85em; }
 .accounts-table .wrap { overflow-wrap: anywhere; }
 .accounts-table .when { white-space: nowrap; }
-.accounts-table .manage { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+/* Caps, so a long IPv6 address or the row of buttons doesn't claim width the
+   account name needs. The buttons fit in two rows. */
+.accounts-table .wrap:not(.account) .sub { max-width: 160px; }
+.accounts-table .manage { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; max-width: 330px; }
 .accounts-table .manage form { display: flex; gap: 3px; }
 .accounts-table .manage .btn { white-space: nowrap; }
 
 /* Not enough room for the columns: each account becomes a labelled block. */
-@media (max-width: 1100px) {
+@media (max-width: 1290px) {
     .accounts-table, .accounts-table tbody { display: block; }
     .accounts-table thead { display: none; }
     .accounts-table tr {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px 12px;
         padding: 15px 20px; border-bottom: 1px solid #ddd;
     }
-    .accounts-table td { display: block; padding: 0; border: 0; min-width: 0; }
+    .accounts-table td, .accounts-table td:first-child { display: block; padding: 0; border: 0; min-width: 0; }
     .accounts-table td::before {
         content: attr(data-label); display: block; color: #777; font-size: 0.75rem; font-weight: 600;
     }
     .accounts-table .account, .accounts-table .actions { grid-column: 1 / -1; }
     .accounts-table .when { white-space: normal; }
-    .accounts-table .account { font-weight: 600; }
+    .accounts-table .account { font-weight: 600; min-width: 0; }
+    .accounts-table .manage { max-width: none; }
     .accounts-table .account .sub { font-weight: normal; }
     .accounts-table .account::before, .accounts-table .actions::before { display: none; }
 }
