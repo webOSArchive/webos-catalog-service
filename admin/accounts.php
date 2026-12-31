@@ -215,13 +215,41 @@ include 'includes/header.php';
 </div>
 <?php endif; ?>
 
+<style>
+.accounts-table td { vertical-align: top; }
+.accounts-table .sub { display: block; color: #777; font-size: 0.85em; }
+.accounts-table .wrap { overflow-wrap: anywhere; }
+.accounts-table .when { white-space: nowrap; }
+.accounts-table .manage { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.accounts-table .manage form { display: flex; gap: 3px; }
+.accounts-table .manage .btn { white-space: nowrap; }
+
+/* Not enough room for the columns: each account becomes a labelled block. */
+@media (max-width: 1100px) {
+    .accounts-table, .accounts-table tbody { display: block; }
+    .accounts-table thead { display: none; }
+    .accounts-table tr {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px 12px;
+        padding: 15px 20px; border-bottom: 1px solid #ddd;
+    }
+    .accounts-table td { display: block; padding: 0; border: 0; min-width: 0; }
+    .accounts-table td::before {
+        content: attr(data-label); display: block; color: #777; font-size: 0.75rem; font-weight: 600;
+    }
+    .accounts-table .account, .accounts-table .actions { grid-column: 1 / -1; }
+    .accounts-table .when { white-space: normal; }
+    .accounts-table .account { font-weight: 600; }
+    .accounts-table .account .sub { font-weight: normal; }
+    .accounts-table .account::before, .accounts-table .actions::before { display: none; }
+}
+</style>
 <div class="card">
     <div class="card-header"><h2>All Accounts</h2></div>
     <div class="card-body" style="padding:0;">
-        <table class="admin-table">
+        <table class="admin-table accounts-table">
             <thead>
                 <tr>
-                    <th>ID</th><th>Username</th><?php if ($canManage): ?><th>Email</th><th>Created</th><th>Sign-up IP</th><?php endif; ?><th>Status</th>
+                    <th>Account</th><th>ID</th><?php if ($canManage): ?><th>Created</th><?php endif; ?><th>Status</th>
                     <th>Roles</th><th>Last login</th><th>Manage</th>
                 </tr>
             </thead>
@@ -229,23 +257,34 @@ include 'includes/header.php';
                 <?php foreach ($accounts as $a): ?>
                 <?php $isMe = ((int)$a['id'] === (int)$me['id']); ?>
                 <tr>
-                    <td><?php echo (int)$a['id']; ?></td>
-                    <td><?php echo htmlspecialchars($a['username']); ?><?php echo $isMe ? ' <small>(you)</small>' : ''; ?></td>
-                    <?php if ($canManage): ?><td><?php echo htmlspecialchars($a['email'] ?? ''); ?></td>
-                    <td><?php echo htmlspecialchars($a['created_at'] ?? ''); ?></td>
-                    <td><?php echo htmlspecialchars($signupIps[(int)$a['id']] ?? ''); ?></td><?php endif; ?>
-                    <td><?php echo htmlspecialchars($a['status']); ?></td>
-                    <td>
+                    <td class="account wrap">
+                        <?php echo htmlspecialchars($a['username']); ?><?php echo $isMe ? ' <small>(you)</small>' : ''; ?>
+                        <?php // Device accounts start out named after their email; don't show it twice. ?>
+                        <?php if ($canManage && ($a['email'] ?? '') !== '' && strcasecmp($a['email'], $a['username']) !== 0): ?>
+                        <span class="sub"><?php echo htmlspecialchars($a['email']); ?></span>
+                        <?php endif; ?>
+                    </td>
+                    <td data-label="ID"><?php echo (int)$a['id']; ?></td>
+                    <?php if ($canManage): ?>
+                    <td data-label="Created" class="wrap">
+                        <span class="when"><?php echo htmlspecialchars($a['created_at'] ?? ''); ?></span>
+                        <?php if (isset($signupIps[(int)$a['id']])): ?>
+                        <span class="sub" title="Sign-up IP">IP <?php echo htmlspecialchars($signupIps[(int)$a['id']]); ?></span>
+                        <?php endif; ?>
+                    </td>
+                    <?php endif; ?>
+                    <td data-label="Status"><?php echo htmlspecialchars($a['status']); ?></td>
+                    <td data-label="Roles">
                         <?php echo implode(', ', array_map('htmlspecialchars', $a['roles'])); ?>
                         <?php if (empty($a['roles'])): ?><em>none</em><?php endif; ?>
                     </td>
-                    <td><?php echo $a['last_login_at'] ? htmlspecialchars($a['last_login_at']) : '<span style="color:#aaa;">never</span>'; ?></td>
-                    <td>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <td data-label="Last login" class="when"><?php echo $a['last_login_at'] ? htmlspecialchars($a['last_login_at']) : '<span style="color:#aaa;">never</span>'; ?></td>
+                    <td class="actions">
+                        <div class="manage">
                             <?php if ($canManage || Capabilities::canManageAccount($myRoles, $a['roles'])): ?>
                             <!-- add/remove role: picking a role the account already has flips
                                  this to a removal instead of erroring on the duplicate add -->
-                            <form method="post" style="display:flex;gap:3px;" class="role-toggle-form" data-roles="<?php echo htmlspecialchars(json_encode($a['roles']), ENT_QUOTES); ?>">
+                            <form method="post" class="role-toggle-form" data-roles="<?php echo htmlspecialchars(json_encode($a['roles']), ENT_QUOTES); ?>">
                                 <?php echo csrf_field(); ?>
                                 <input type="hidden" name="action" value="add_role" class="role-toggle-action">
                                 <input type="hidden" name="account_id" value="<?php echo (int)$a['id']; ?>">
@@ -255,7 +294,7 @@ include 'includes/header.php';
                                 <button type="submit" class="btn btn-sm role-toggle-btn">+ Role</button>
                             </form>
                             <?php if ($a['status'] === 'active'): ?>
-                            <form method="post" style="display:inline;">
+                            <form method="post">
                                 <?php echo csrf_field(); ?>
                                 <input type="hidden" name="action" value="reset_link">
                                 <input type="hidden" name="account_id" value="<?php echo (int)$a['id']; ?>">
@@ -267,7 +306,7 @@ include 'includes/header.php';
                             <?php endif; ?>
                             <?php if ($canManage && !$isMe): ?>
                             <!-- enable/disable -->
-                            <form method="post" style="display:inline;">
+                            <form method="post">
                                 <?php echo csrf_field(); ?>
                                 <input type="hidden" name="action" value="set_status">
                                 <input type="hidden" name="account_id" value="<?php echo (int)$a['id']; ?>">
@@ -277,7 +316,7 @@ include 'includes/header.php';
                             <?php endif; ?>
                             <?php if ($canManage): ?>
                             <!-- reset password -->
-                            <form method="post" style="display:flex;gap:3px;" onsubmit="return this.password.value.length>=8 || (alert('Password must be at least 8 characters.'),false);">
+                            <form method="post" onsubmit="return this.password.value.length>=8 || (alert('Password must be at least 8 characters.'),false);">
                                 <?php echo csrf_field(); ?>
                                 <input type="hidden" name="action" value="reset_password">
                                 <input type="hidden" name="account_id" value="<?php echo (int)$a['id']; ?>">
@@ -287,7 +326,7 @@ include 'includes/header.php';
                             <?php endif; ?>
                             <?php if ($canManage && !$isMe && $a['status'] === 'disabled'): ?>
                             <!-- delete: only offered once an account is disabled (two-step safety) -->
-                            <form method="post" style="display:inline;" onsubmit="return confirm('Permanently delete this account? This cannot be undone.');">
+                            <form method="post" onsubmit="return confirm('Permanently delete this account? This cannot be undone.');">
                                 <?php echo csrf_field(); ?>
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="account_id" value="<?php echo (int)$a['id']; ?>">
