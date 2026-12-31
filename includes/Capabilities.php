@@ -18,6 +18,8 @@ class Capabilities {
     const ALL = [
         'admin.access',       // may reach the /admin portal at all
         'accounts.manage',    // create/edit accounts and role assignments
+        'roles.assign',       // add/remove the roles in ASSIGNABLE_ROLES, nothing else on accounts
+        'accounts.resetlink', // make password reset links for accounts canManageAccount() allows
         'apps.edit',          // edit any app / metadata
         'apps.submit',        // submit new apps
         'apps.own',           // manage apps this account owns (owner_account_id)
@@ -38,6 +40,7 @@ class Capabilities {
         'admin'      => [
             'admin.access', 'apps.edit', 'apps.submit', 'reviews.moderate',
             'ipk.manage', 'categories.manage', 'authors.manage', 'logs.view',
+            'roles.assign', 'accounts.resetlink',
         ],
         'curator'    => [
             'admin.access', 'apps.edit', 'categories.manage',
@@ -55,6 +58,49 @@ class Capabilities {
         // shared vault password. secrets.manage stays superadmin-only.
         'trustee'    => ['admin.access', 'secrets.view'],
     ];
+
+    /**
+     * Role name -> roles its holders may give to or take from other accounts.
+     * Spelled out rather than derived from ROLE_CAPS, because roles aren't a
+     * strict ladder (developer has apps.own, which admin lacks). 'trustee' is
+     * left out for admins since it opens the secrets vault, which they can't.
+     * '*' means every role.
+     */
+    const ASSIGNABLE_ROLES = [
+        'superadmin' => ['*'],
+        'admin'      => ['curator', 'developer', 'viewer'],
+    ];
+
+    /**
+     * Roles that an account holding $roleNames may assign or remove.
+     *
+     * @param string[] $roleNames
+     * @return string[]
+     */
+    public static function assignableRoles(array $roleNames): array {
+        $out = [];
+        foreach ($roleNames as $role) {
+            $granted = self::ASSIGNABLE_ROLES[$role] ?? [];
+            if (in_array('*', $granted, true)) {
+                return self::roleNames();
+            }
+            $out = array_merge($out, $granted);
+        }
+        return array_values(array_unique($out));
+    }
+
+    /**
+     * May an account holding $actorRoles change the roles of, or make a
+     * password reset link for, one holding $targetRoles? Only when every role the target has is one the actor could
+     * assign, so admins can't touch superadmins, trustees or other admins.
+     *
+     * @param string[] $actorRoles
+     * @param string[] $targetRoles
+     */
+    public static function canManageAccount(array $actorRoles, array $targetRoles): bool {
+        $assignable = self::assignableRoles($actorRoles);
+        return $assignable !== [] && array_diff($targetRoles, $assignable) === [];
+    }
 
     /**
      * Resolve a set of role names to the flat list of capabilities they grant.

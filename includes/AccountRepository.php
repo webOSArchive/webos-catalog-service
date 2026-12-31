@@ -113,6 +113,53 @@ class AccountRepository {
         return $stmt->execute([$hash, (int)$accountId]);
     }
 
+    // -- Password reset links -------------------------------------------------
+
+    /** How long a reset link works, in hours. */
+    const RESET_LINK_HOURS = 24;
+
+    /**
+     * Token for a password reset link: "<account id>.<expiry>.<signature>".
+     * Nothing is stored. The signature covers the current password hash, so
+     * setting a password by any route (including using the link) kills every
+     * outstanding link, and the account's roles, so a link made for a viewer
+     * can't be used after that account is promoted.
+     *
+     * @return string|null null when the account is missing, not active, or has
+     *                     no password yet (nothing to tie the link to).
+     */
+    public function passwordResetToken($accountId) {
+        $expires = time() + self::RESET_LINK_HOURS * 3600;
+        $sig = $this->resetSignature((int)$accountId, $expires);
+        return $sig === null ? null : (int)$accountId . ".$expires.$sig";
+    }
+
+    /** The account a reset token is good for, or null if invalid, used or expired. */
+    public function accountForResetToken($token) {
+        if (!is_string($token) || !preg_match('/^([0-9]{1,10})\.([0-9]{1,12})\.([0-9a-f]{64})$/D', $token, $m)) {
+            return null;
+        }
+        if ((int)$m[2] < time()) {
+            return null;
+        }
+        $sig = $this->resetSignature((int)$m[1], (int)$m[2]);
+        return ($sig !== null && hash_equals($sig, $m[3])) ? $this->findById($m[1]) : null;
+    }
+
+    private function resetSignature(int $accountId, int $expires) {
+        $stmt = $this->db->prepare("SELECT password_hash, status FROM accounts WHERE id = ?");
+        $stmt->execute([$accountId]);
+        $row = $stmt->fetch();
+        if (!$row || $row['status'] !== 'active' || empty($row['password_hash'])) {
+            return null;
+        }
+        // db_pass is mixed in so a leaked database dump isn't enough to forge links.
+        $config = include __DIR__ . '/../WebService/config.php';
+        $key    = hash_hmac('sha256', $row['password_hash'], 'password-reset|' . ($config['db_pass'] ?? ''), true);
+        $roles  = implode(',', $this->getRoleNames($accountId));
+        return hash_hmac('sha256', "$accountId|$expires|$roles", $key);
+    }
+
     /**
      * Update the self-service profile fields (username, email, display_name).
      * Only the keys present in $fields are touched. Uniqueness is the caller's

@@ -5,16 +5,32 @@
  * Create/provision accounts, assign roles, enable/disable, reset passwords.
  * Requires the 'accounts.manage' capability (superadmin). Accounts are
  * admin-provisioned only - there is no web self-signup.
+ *
+ * 'roles.assign' (admin) opens a reduced version: the account list plus
+ * adding/removing the roles below admin (Capabilities::ASSIGNABLE_ROLES).
+ * 'accounts.resetlink' (admin) adds password reset links for those accounts.
  */
 require_once __DIR__ . '/includes/security.php';
 $pageTitle = 'Accounts';
-admin_require_capability('accounts.manage');
+admin_require_any(['accounts.manage', 'roles.assign']);
 
 $repo   = new AccountRepository();
 $me     = current_account();
-$roles  = Capabilities::roleNames();
+$canManage = admin_has_capability('accounts.manage');
+$myRoles   = $repo->getRoleNames($me['id']);
+$roles     = Capabilities::assignableRoles($myRoles);
 $errors = [];
 $success = '';
+$resetLink = '';
+
+// What accounts without 'accounts.manage' may do, on accounts below their own.
+$limitedActions = [];
+if (admin_has_capability('roles.assign')) {
+    array_push($limitedActions, 'add_role', 'remove_role');
+}
+if (admin_has_capability('accounts.resetlink')) {
+    $limitedActions[] = 'reset_link';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     if (!csrf_validate()) {
@@ -23,7 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $action = $_POST['action'];
         $targetId = (int)($_POST['account_id'] ?? 0);
 
-        if ($action === 'create') {
+        if (!$canManage && !in_array($action, $limitedActions, true)) {
+            $errors[] = 'Only a superadmin can do that.';
+        } elseif (!$canManage && !$repo->findById($targetId)) {
+            $errors[] = 'Account not found.';
+        } elseif (!$canManage && !Capabilities::canManageAccount($myRoles, $repo->getRoleNames($targetId))) {
+            $errors[] = "Only a superadmin can change this account.";
+        } elseif ($action === 'create') {
             $username = trim($_POST['username'] ?? '');
             $email    = trim($_POST['email'] ?? '');
             $password = (string)($_POST['password'] ?? '');
@@ -81,6 +103,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $repo->setPassword($targetId, $password);
                 $success = 'Password reset.';
             }
+        } elseif ($action === 'reset_link') {
+            $target = $repo->findById($targetId);
+            $token  = $target ? $repo->passwordResetToken($targetId) : null;
+            if (!$target) {
+                $errors[] = 'Account not found.';
+            } elseif ($token === null) {
+                $errors[] = 'Reset links only work for active accounts that already have a password.';
+            } else {
+                // security.php marks the cookie secure on HTTPS, including behind a proxy.
+                $resetLink = (session_get_cookie_params()['secure'] ? 'https' : 'http') . '://'
+                    . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/')
+                    . '/reset-password.php?token=' . $token;
+                $resetLinkFor = $target['username'];
+            }
         } elseif ($action === 'add_role') {
             $role = $_POST['role'] ?? '';
             if (!in_array($role, $roles, true)) {
@@ -93,6 +129,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $role = $_POST['role'] ?? '';
             if ($targetId === (int)$me['id']) {
                 $errors[] = 'You cannot change your own roles (ask another superadmin).';
+            } elseif (!in_array($role, $roles, true)) {
+                $errors[] = 'Invalid role.';
             } else {
                 $repo->removeRole($targetId, $role);
                 $success = 'Role removed.';
@@ -126,12 +164,23 @@ include 'includes/header.php';
 <?php if ($success): ?>
 <div class="alert alert-success"><?php echo htmlspecialchars($success); ?></div>
 <?php endif; ?>
+<?php if ($resetLink): ?>
+<!-- A card, not an .alert: admin.js removes alerts after 5 seconds. -->
+<div class="card">
+    <div class="card-header"><h2>Password reset link for <?php echo htmlspecialchars($resetLinkFor); ?></h2></div>
+    <div class="card-body">
+        <p style="margin-top:0;">It works once and expires in <?php echo AccountRepository::RESET_LINK_HOURS; ?> hours. Anyone who has it can set this account's password, so send it privately.</p>
+        <input type="text" readonly aria-label="Password reset link" onfocus="this.select()" style="width:100%;padding:6px;box-sizing:border-box;" value="<?php echo htmlspecialchars($resetLink, ENT_QUOTES); ?>">
+    </div>
+</div>
+<?php endif; ?>
 <?php if (!empty($errors)): ?>
 <div class="alert alert-error">
     <?php foreach ($errors as $e): ?><?php echo htmlspecialchars($e); ?><br><?php endforeach; ?>
 </div>
 <?php endif; ?>
 
+<?php if ($canManage): ?>
 <div class="card">
     <div class="card-header"><h2>Create Account</h2></div>
     <div class="card-body">
@@ -163,6 +212,7 @@ include 'includes/header.php';
         </form>
     </div>
 </div>
+<?php endif; ?>
 
 <div class="card">
     <div class="card-header"><h2>All Accounts</h2></div>
@@ -170,7 +220,7 @@ include 'includes/header.php';
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th>ID</th><th>Username</th><th>Email</th><th>Status</th>
+                    <th>ID</th><th>Username</th><?php if ($canManage): ?><th>Email</th><?php endif; ?><th>Status</th>
                     <th>Roles</th><th>Last login</th><th>Manage</th>
                 </tr>
             </thead>
@@ -180,7 +230,7 @@ include 'includes/header.php';
                 <tr>
                     <td><?php echo (int)$a['id']; ?></td>
                     <td><?php echo htmlspecialchars($a['username']); ?><?php echo $isMe ? ' <small>(you)</small>' : ''; ?></td>
-                    <td><?php echo htmlspecialchars($a['email'] ?? ''); ?></td>
+                    <?php if ($canManage): ?><td><?php echo htmlspecialchars($a['email'] ?? ''); ?></td><?php endif; ?>
                     <td><?php echo htmlspecialchars($a['status']); ?></td>
                     <td>
                         <?php echo implode(', ', array_map('htmlspecialchars', $a['roles'])); ?>
@@ -189,6 +239,7 @@ include 'includes/header.php';
                     <td><?php echo $a['last_login_at'] ? htmlspecialchars($a['last_login_at']) : '<span style="color:#aaa;">never</span>'; ?></td>
                     <td>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                            <?php if ($canManage || Capabilities::canManageAccount($myRoles, $a['roles'])): ?>
                             <!-- add/remove role: picking a role the account already has flips
                                  this to a removal instead of erroring on the duplicate add -->
                             <form method="post" style="display:flex;gap:3px;" class="role-toggle-form" data-roles="<?php echo htmlspecialchars(json_encode($a['roles']), ENT_QUOTES); ?>">
@@ -200,7 +251,18 @@ include 'includes/header.php';
                                 </select>
                                 <button type="submit" class="btn btn-sm role-toggle-btn">+ Role</button>
                             </form>
-                            <?php if (!$isMe): ?>
+                            <?php if ($a['status'] === 'active'): ?>
+                            <form method="post" style="display:inline;">
+                                <?php echo csrf_field(); ?>
+                                <input type="hidden" name="action" value="reset_link">
+                                <input type="hidden" name="account_id" value="<?php echo (int)$a['id']; ?>">
+                                <button type="submit" class="btn btn-sm">Reset link</button>
+                            </form>
+                            <?php endif; ?>
+                            <?php else: ?>
+                            <small style="color:#aaa;">superadmin only</small>
+                            <?php endif; ?>
+                            <?php if ($canManage && !$isMe): ?>
                             <!-- enable/disable -->
                             <form method="post" style="display:inline;">
                                 <?php echo csrf_field(); ?>
@@ -210,6 +272,7 @@ include 'includes/header.php';
                                 <button type="submit" class="btn btn-sm"><?php echo $a['status'] === 'active' ? 'Disable' : 'Enable'; ?></button>
                             </form>
                             <?php endif; ?>
+                            <?php if ($canManage): ?>
                             <!-- reset password -->
                             <form method="post" style="display:flex;gap:3px;" onsubmit="return this.password.value.length>=8 || (alert('Password must be at least 8 characters.'),false);">
                                 <?php echo csrf_field(); ?>
@@ -218,7 +281,8 @@ include 'includes/header.php';
                                 <input type="password" name="password" placeholder="new password" style="width:120px;padding:3px;" autocomplete="new-password">
                                 <button type="submit" class="btn btn-sm">Set PW</button>
                             </form>
-                            <?php if (!$isMe && $a['status'] === 'disabled'): ?>
+                            <?php endif; ?>
+                            <?php if ($canManage && !$isMe && $a['status'] === 'disabled'): ?>
                             <!-- delete: only offered once an account is disabled (two-step safety) -->
                             <form method="post" style="display:inline;" onsubmit="return confirm('Permanently delete this account? This cannot be undone.');">
                                 <?php echo csrf_field(); ?>

@@ -11,7 +11,7 @@
  *   3. CSRF protection: the original Referer check (all POSTs) plus a
  *      token helper for sensitive forms (login, account management).
  *
- * login.php is exempt from the login requirement (so it can render the form);
+ * login.php and reset-password.php are exempt from the login requirement;
  * every other admin script requires an active account with 'admin.access'.
  */
 
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfReferer()) {
 
 // --- Enforce login + admin.access (all pages except the login screen) -------
 $__adminScript = basename($_SERVER['SCRIPT_NAME'] ?? $_SERVER['PHP_SELF'] ?? '');
-$__adminPublic = ['login.php'];
+$__adminPublic = ['login.php', 'reset-password.php'];
 
 if (!in_array($__adminScript, $__adminPublic, true)) {
     if (!admin_is_logged_in()) {

@@ -52,7 +52,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
             <?php if (admin_has_capability('secrets.view')): ?>
             <li><a href="secrets.php" class="<?php echo $currentPage === 'secrets' ? 'active' : ''; ?>">Secrets</a></li>
             <?php endif; ?>
-            <?php if (admin_has_capability('accounts.manage')): ?>
+            <?php if (admin_has_capability('accounts.manage') || admin_has_capability('roles.assign')): ?>
             <li><a href="accounts.php" class="<?php echo $currentPage === 'accounts' ? 'active' : ''; ?>">Accounts</a></li>
             <?php endif; ?>
         </ul>

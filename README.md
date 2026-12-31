@@ -104,7 +104,8 @@ capability gating, see User Accounts below); nginx basic auth in front of
 Accounts exist only for **admin/staff** and **legacy-client support** — there is
 no web sign-up, and web visitors never need an account to browse. Accounts are
 **provisioned by an admin** — from the command line, or from the **Accounts**
-page inside `/admin` (superadmins only).
+page inside `/admin` (superadmins only; admins can use that page just to assign
+roles below their own and make password reset links for those accounts).
 
 **One-time setup** — apply the schema migration (matches your `config.php` DB
 user/name; MariaDB — see the file header for MySQL 8):
@@ -132,7 +133,7 @@ php scripts/create-account.php alice curator       # a curator
 | Role | For |
 |------|-----|
 | `superadmin` | Everything, including managing other accounts |
-| `admin` | Full catalog management (no account management) |
+| `admin` | Full catalog management, plus adding/removing the `curator`, `developer` and `viewer` roles and making password reset links, on accounts that hold no other role (no other account management) |
 | `curator` | Edit apps / categories / authors, moderate reviews |
 | `developer` | Submit and manage their own apps (create app → set its Package ID once under Edit Metadata → upload the IPK); gets full Logs (has `logs.view`) but the read-only Dashboard (no `apps.edit`) |
 | `viewer` | Read-only: Dashboard stats and Logs (IP-redacted) only, nothing else |
@@ -146,6 +147,12 @@ Every new account, whether created via `accounts.php`,
 `createDeviceAccount`), gets the `viewer` role automatically
 (`AccountRepository::create()`), so an account is never left role-less
 (which would otherwise block login entirely).
+
+**Forgotten passwords:** "Reset link" on the Accounts page makes a link to send
+to the user, who picks a new password. It works once and expires after 24 hours
+(`AccountRepository::RESET_LINK_HOURS`). If nginx basic auth is in front of
+`/admin`, exempt `/admin/reset-password.php` and `/admin/assets/` so users can
+open it.
 
 Bootstrap order on a fresh install: run the migration, create the first account
 with `scripts/create-account.php` (make it a `superadmin`), then sign in.
