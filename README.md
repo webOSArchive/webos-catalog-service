@@ -154,6 +154,13 @@ to the user, who picks a new password. It works once and expires after 24 hours
 `/admin`, exempt `/admin/reset-password.php` and `/admin/assets/` so users can
 open it.
 
+**Sign-up limits:** one IP address can try to create an account on a device 4
+times an hour, and can have 5 accounts in total. Accounts made by an admin don't
+count. The limits are constants in `includes/AccountRepository.php`; list dev/test IPs
+in `signup_unlimited_ips` in `config.php` to exempt them. The sign-up
+IP is on the Accounts page (superadmins only). Needs
+`sql/migrations/0019_account_created_ip.sql`.
+
 Bootstrap order on a fresh install: run the migration, create the first account
 with `scripts/create-account.php` (make it a `superadmin`), then sign in.
 

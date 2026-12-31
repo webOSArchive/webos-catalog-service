@@ -77,7 +77,8 @@ class AccountRepository {
      *
      * @param array $data username (required), plus optional password (plaintext,
      *                    hashed here), email, display_name, status,
-     *                    author_vendor_id, legacy_account_id.
+     *                    author_vendor_id, legacy_account_id, created_ip
+     *                    (public sign-ups only; see signupCount()).
      * @return int New account id.
      */
     public function create(array $data) {
@@ -90,8 +91,8 @@ class AccountRepository {
 
         $stmt = $this->db->prepare("
             INSERT INTO accounts
-                (username, email, password_hash, display_name, status, author_vendor_id, legacy_account_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+                (username, email, password_hash, display_name, status, author_vendor_id, legacy_account_id, created_ip)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ");
         $stmt->execute([
             $data['username'],
@@ -101,6 +102,7 @@ class AccountRepository {
             $data['status'] ?? 'active',
             $data['author_vendor_id'] ?? null,
             $data['legacy_account_id'] ?? null,
+            $data['created_ip'] ?? null,
         ]);
         $id = (int)$this->db->lastInsertId();
         $this->assignRole($id, 'viewer');
@@ -111,6 +113,71 @@ class AccountRepository {
         $hash = password_hash($plainPassword, PASSWORD_DEFAULT);
         $stmt = $this->db->prepare("UPDATE accounts SET password_hash = ? WHERE id = ?");
         return $stmt->execute([$hash, (int)$accountId]);
+    }
+
+    // -- Sign-up limits -------------------------------------------------------
+
+    /** Sign-up attempts allowed per IP per hour, failed ones included. */
+    const MAX_SIGNUP_ATTEMPTS_PER_HOUR = 4;
+
+    /** Accounts that may ever be signed up from one IP, disabled ones included. */
+    const MAX_SIGNUPS_PER_IP = 5;
+
+    /**
+     * What the sign-up limits count as one IP: the address itself for IPv4, the
+     * /64 for IPv6 (as 16 hex digits), since one IPv6 connection normally has a
+     * whole /64 to pick addresses from.
+     */
+    public static function signupNetwork($ip) {
+        $bin = @inet_pton((string)$ip);
+        return ($bin !== false && strlen($bin) === 16) ? strtoupper(bin2hex(substr($bin, 0, 8))) : (string)$ip;
+    }
+
+    /**
+     * Is this IP on the config's signup_unlimited_ips list (dev/test machines)?
+     * An IPv6 entry covers its whole /64, like the limits themselves.
+     */
+    public static function signupLimitExempt($ip, array $unlimitedIps) {
+        return in_array(self::signupNetwork($ip), array_map([self::class, 'signupNetwork'], $unlimitedIps), true);
+    }
+
+    /**
+     * Hold a lock on sign-ups from this IP, so a burst of parallel requests
+     * can't all pass the limits before any is counted. Released when the
+     * request's database connection closes.
+     *
+     * @return bool false if another sign-up from the IP held it for too long.
+     */
+    public function lockSignups($ip) {
+        $stmt = $this->db->prepare("SELECT GET_LOCK(?, 5)");
+        $stmt->execute(['wosa-signup:' . md5(self::signupNetwork($ip))]);
+        return (int)$stmt->fetchColumn() === 1;
+    }
+
+    /** How many existing accounts were signed up from this IP (see signupNetwork()). */
+    public function signupCount($ip) {
+        $network = self::signupNetwork($ip);
+        // The LENGTH test keeps this to IPv6 rows; IPv4 is 8 hex digits.
+        $where = $network === (string)$ip
+            ? "created_ip = ?"
+            : "LENGTH(HEX(INET6_ATON(created_ip))) = 32 AND SUBSTR(HEX(INET6_ATON(created_ip)), 1, 16) = ?";
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM accounts WHERE $where");
+        $stmt->execute([$network]);
+        return (int)$stmt->fetchColumn();
+    }
+
+    /**
+     * Sign-up IPs by account id, for accounts that have one. Separate from
+     * PUBLIC_COLS so ordinary lookups never carry it.
+     *
+     * @return array<int,string>
+     */
+    public function signupIps() {
+        $ips = [];
+        foreach ($this->db->query("SELECT id, created_ip FROM accounts WHERE created_ip IS NOT NULL") as $row) {
+            $ips[(int)$row['id']] = $row['created_ip'];
+        }
+        return $ips;
     }
 
     // -- Password reset links -------------------------------------------------

@@ -152,7 +152,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 }
 
-$accounts = $repo->listAccounts();
+$accounts  = $repo->listAccounts();
+$signupIps = $canManage ? $repo->signupIps() : [];
 
 include 'includes/header.php';
 ?>
@@ -220,7 +221,7 @@ include 'includes/header.php';
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th>ID</th><th>Username</th><?php if ($canManage): ?><th>Email</th><?php endif; ?><th>Status</th>
+                    <th>ID</th><th>Username</th><?php if ($canManage): ?><th>Email</th><th>Created</th><th>Sign-up IP</th><?php endif; ?><th>Status</th>
                     <th>Roles</th><th>Last login</th><th>Manage</th>
                 </tr>
             </thead>
@@ -230,7 +231,9 @@ include 'includes/header.php';
                 <tr>
                     <td><?php echo (int)$a['id']; ?></td>
                     <td><?php echo htmlspecialchars($a['username']); ?><?php echo $isMe ? ' <small>(you)</small>' : ''; ?></td>
-                    <?php if ($canManage): ?><td><?php echo htmlspecialchars($a['email'] ?? ''); ?></td><?php endif; ?>
+                    <?php if ($canManage): ?><td><?php echo htmlspecialchars($a['email'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($a['created_at'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($signupIps[(int)$a['id']] ?? ''); ?></td><?php endif; ?>
                     <td><?php echo htmlspecialchars($a['status']); ?></td>
                     <td>
                         <?php echo implode(', ', array_map('htmlspecialchars', $a['roles'])); ?>

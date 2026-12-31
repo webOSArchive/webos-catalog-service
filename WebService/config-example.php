@@ -53,6 +53,12 @@ return array(
         'storage_max_bytes_per_account' => 2097152,  // 2 MB per account total
         'storage_writes_per_hour' => 300,            // per-account write throttle
 
+        // Dev/test IPs with no sign-up limits in device.php's createDeviceAccount
+        // (NOT exposed via API). The general 240 requests/hour still applies.
+        // Use the public IP the server sees; an IPv6 address covers its /64.
+        // e.g. array('203.0.113.7', '2001:db8:1:2::1')
+        'signup_unlimited_ips' => array(),
+
         // Opt-in webOS user map (NOT exposed via API). WebService/getUserMap.php
         // requires this key (X-Api-Key header or ?key=); leave empty to turn
         // the endpoint off. Give it only to the map app's developer.

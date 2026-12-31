@@ -242,6 +242,22 @@ function device_list_for($repo, $accountId) {
 switch ($method) {
 
     case 'createDeviceAccount':
+        // The one public sign-up, so it gets its own limits per IP on top of
+        // the general throttle above. Every attempt counts, even a failed one.
+        $limiter  = new RateLimit(__DIR__ . '/__rateLimit');
+        $signupIp = $limiter->getClientIP();
+        $config   = include __DIR__ . '/config.php';
+        if (!AccountRepository::signupLimitExempt($signupIp, $config['signup_unlimited_ips'] ?? [])) {
+            if (!$repo->lockSignups($signupIp)
+                || $limiter->isRateLimited('signup_' . AccountRepository::signupNetwork($signupIp),
+                                           AccountRepository::MAX_SIGNUP_ATTEMPTS_PER_HOUR, 3600)) {
+                device_fail('TOO_MANY_ATTEMPTS', 'Too many attempts to create an account. Please try again in an hour.');
+            }
+            if ($repo->signupCount($signupIp) >= AccountRepository::MAX_SIGNUPS_PER_IP) {
+                device_fail('TOO_MANY_ACCOUNTS', 'Too many accounts have been created from this network.');
+            }
+        }
+
         $in       = $body['InCreateDeviceAccount'] ?? [];
         $acct     = $in['account'] ?? [];
         $email    = trim((string)($acct['email'] ?? ''));
@@ -278,6 +294,7 @@ switch ($method) {
                 'password'     => $password,
                 'display_name' => $display !== '' ? $display : $email,
                 'status'       => 'active',
+                'created_ip'   => $signupIp,
             ]);
         } catch (Throwable $e) {
             device_fail('ACCOUNT_CREATION_ERROR');
@@ -677,8 +694,8 @@ function device_terms_html() {
       . '<p>Be excellent to each other: use the service lawfully and respectfully. Do not attempt to '
       . 'disrupt it, abuse other members, or upload unlawful content.</p>'
       . '<h3>3. Privacy</h3>'
-      . '<p>We store only what is needed to run the service: your account details and a per-device '
-      . 'sign-in token, and any app data you choose to sync. We will not ever sell your data. '
+      . '<p>We store only what is needed to run the service: your account details, the IP address you '
+      . 'signed up from (to limit abuse), a per-device sign-in token, and any app data you choose to sync. We will not ever sell your data. '
       . 'Your device sends a device identifier so a lost or retired device&rsquo;s access can be revoked. '
       . 'You may access or delete your stored data at any time at appcatalog.webosarchive.org/admin </p>'
       . '<h3>4. Compliance</h3>'
